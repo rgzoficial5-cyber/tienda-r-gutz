@@ -1,8 +1,430 @@
-{
-	"folders": [
-		{
-			"path": "../../index.html"
-		}
-	],
-	"settings": {}
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R-GUTZ | Tienda Oficial</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #243044;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e599;
+      --accent-dark: #00b87a;
+      --pay: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+    .brand span { color: var(--text); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 0; }
+
+    .cart-trigger {
+      background: var(--accent); color: #04130d; border: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .hero { max-width: 1100px; margin: 20px auto 10px; padding: 0 16px; }
+    .hero-box {
+      background: linear-gradient(135deg, #131a26 0%, #0f2922 100%);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .hero-box h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .hero-box p { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+
+    .categories {
+      max-width: 1100px; margin: 16px auto; padding: 0 16px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--card); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 9px 16px; font-size: 0.88rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent); color: #04130d; border-color: var(--accent);
+    }
+
+    .grid {
+      max-width: 1100px; margin: 0 auto; padding: 8px 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .status-msg {
+      grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+      color: var(--muted); background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .product-img {
+      width: 100%; height: 240px; object-fit: cover; background: #1e293b; display: block;
+    }
+    .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .tag-cat {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--accent); font-weight: 700; margin-bottom: 4px;
+    }
+    .product-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .product-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    select.size-select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.85rem;
+    }
+    .btn-group { display: flex; flex-direction: column; gap: 8px; }
+    .btn-add {
+      background: var(--accent); color: #04130d; border: none;
+      padding: 10px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    }
+    .btn-add:hover { background: var(--accent-dark); }
+    .btn-pay-direct {
+      background: transparent; color: #93c5fd; border: 1px solid var(--pay);
+      padding: 8px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+      text-align: center; text-decoration: none; display: block;
+    }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      z-index: 40; display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      background: var(--card); width: 100%; max-width: 420px; height: 100%;
+      padding: 20px; overflow-y: auto; display: flex; flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .close-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 5px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .cart-items { flex: 1; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .cart-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cart-item-info h4 { font-size: 0.92rem; }
+    .cart-item-info p { font-size: 0.8rem; color: var(--muted); }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: 700;
+    }
+
+    .checkout-form {
+      border-top: 1px solid var(--border); padding-top: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .checkout-form input, .checkout-form select, .checkout-form textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .total-bar {
+      display: flex; justify-content: space-between; font-size: 1.15rem;
+      font-weight: 800; padding: 8px 0;
+    }
+    .btn-wa {
+      background: #25d366; color: #052e16; border: none; padding: 13px;
+      border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-wompi {
+      background: var(--pay); color: #ffffff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      text-align: center; text-decoration: none; display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      R-GUTZ
+      <span>Diseño & Confección • El Salvador</span>
+    </div>
+    <button class="cart-trigger" onclick="toggleCart()">
+      🛒 Carrito (<span id="cartCount">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h1>Colección Oficial • R-GUTZ</h1>
+      <p>Explora las categorías, elige tu talla y arma tu pedido. Enviamos a todo el país con pago por transferencia, contra entrega o enlace seguro con tarjeta.</p>
+    </div>
+  </section>
+
+  <!-- Las categorías se generan solas según lo que pongas en Google Sheets -->
+  <nav class="categories" id="categoryBar">
+    <button class="cat-btn active" onclick="filtrarCategoria('Todos', this)">Todos</button>
+  </nav>
+
+  <main class="grid" id="productGrid">
+    <div class="status-msg">Cargando catálogo desde Google Sheets...</div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Tu Pedido R-GUTZ</h3>
+        <button class="close-btn" onclick="toggleCart()">Cerrar ✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <p style="color: var(--muted); font-size: 0.9rem;">Tu carrito está vacío.</p>
+      </div>
+
+      <div class="checkout-form">
+        <div class="total-bar">
+          <span>Total a pagar:</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+
+        <input type="text" id="custName" placeholder="Tu nombre completo *" required />
+        <input type="tel" id="custPhone" placeholder="Tu WhatsApp (ej. 7000-0000) *" required />
+        <textarea id="custAddress" rows="2" placeholder="Dirección exacta de entrega / Punto de referencia *" required></textarea>
+
+        <select id="payMethod">
+          <option value="Transferencia / Depósito Bancario">Pago: Transferencia / Depósito</option>
+          <option value="Pago Contra Entrega">Pago: Contra entrega</option>
+          <option value="Tarjeta (Enlace Wompi / PayPal)">Pago: Tarjeta (Enlace de pago)</option>
+        </select>
+
+        <button class="btn-wa" onclick="finalizarPedidoWhatsApp()">
+          Enviar Pedido por WhatsApp
+        </button>
+
+        <a id="generalPayLink" class="btn-wompi" href="#" target="_blank">
+          Pagar con Tarjeta (Wompi / PayPal)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN ÚNICA (CAMBIA SOLO ESTOS 3 VALORES UNA VEZ)
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzL-gjWTjBJZYU8hF_3iXz-Fp6H561BM8smYorg-M0PyHz890Q-7vUnvUsD23p1WKHf/exec";
+    const WHATSAPP_TIENDA = "50368583083"; // Tu número con 503 al inicio, sin guiones
+    const ENLACE_PAGO_GENERAL = "https://lk.wompi.sv/TU_ENLACE"; // Tu enlace general de Wompi o PayPal
+
+    let PRODUCTOS = [];
+    let carrito = [];
+    let categoriaActual = "Todos";
+
+    document.getElementById("generalPayLink").href = ENLACE_PAGO_GENERAL;
+
+    // Convierte enlaces normales de Google Drive en imágenes visibles
+    function limpiarUrlImagen(url) {
+      if (!url) return "https://placehold.co/600x600/131a26/00e599?text=R-GUTZ";
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://lh3.googleusercontent.com/d/${match[1]}`;
+      }
+      return url;
+    }
+
+    async function cargarCatalogo() {
+      const grid = document.getElementById("productGrid");
+      if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+        grid.innerHTML = `<div class="status-msg">Falta pegar el enlace <b>/exec</b> de Google Apps Script en la variable <b>SCRIPT_URL</b>.</div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        PRODUCTOS = await res.json();
+
+        if (!PRODUCTOS.length) {
+          grid.innerHTML = `<div class="status-msg">Aún no hay productos disponibles en tu hoja <b>Catalogo</b>.</div>`;
+          return;
+        }
+
+        construirCategorias();
+        renderProductos();
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = `<div class="status-msg">No se pudo cargar el catálogo. Verifica que el Apps Script esté publicado para "Cualquier persona".</div>`;
+      }
+    }
+
+    function construirCategorias() {
+      const bar = document.getElementById("categoryBar");
+      const unicas = ["Todos", ...new Set(PRODUCTOS.map(p => p.categoria).filter(Boolean))];
+      bar.innerHTML = unicas.map((cat, index) => `
+        <button class="cat-btn ${index === 0 ? "active" : ""}" onclick="filtrarCategoria('${cat}', this)">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function renderProductos() {
+      const grid = document.getElementById("productGrid");
+      const filtrados = categoriaActual === "Todos"
+        ? PRODUCTOS
+        : PRODUCTOS.filter(p => p.categoria === categoriaActual);
+
+      grid.innerHTML = filtrados.map(prod => `
+        <article class="product-card">
+          <img class="product-img" src="${limpiarUrlImagen(prod.imagen)}" alt="${prod.nombre}" />
+          <div class="product-body">
+            <span class="tag-cat">${prod.categoria}</span>
+            <h2 class="product-title">${prod.nombre}</h2>
+            <p class="product-desc">${prod.descripcion}</p>
+            <div class="price-row">
+              <span class="price">$${Number(prod.precio).toFixed(2)}</span>
+              <select class="size-select" id="talla-${prod.id}">
+                <option value="S">Talla S</option>
+                <option value="M" selected>Talla M</option>
+                <option value="L">Talla L</option>
+                <option value="XL">Talla XL</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button class="btn-add" onclick="agregarAlCarrito('${prod.id}')">+ Agregar al carrito</button>
+              ${prod.linkPagoDirecto ? `<a class="btn-pay-direct" href="${prod.linkPagoDirecto}" target="_blank">Comprar directo con tarjeta</a>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filtrarCategoria(cat, btn) {
+      categoriaActual = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProductos();
+    }
+
+    function toggleCart() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+    }
+
+    function agregarAlCarrito(id) {
+      const prod = PRODUCTOS.find(p => p.id === id);
+      const talla = document.getElementById(`talla-${id}`).value;
+      const existente = carrito.find(item => item.id === id && item.talla === talla);
+
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({ ...prod, talla, cantidad: 1 });
+      }
+      actualizarCarrito();
+      toggleCart();
+    }
+
+    function cambiarCantidad(index, delta) {
+      carrito[index].cantidad += delta;
+      if (carrito[index].cantidad <= 0) carrito.splice(index, 1);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const container = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const totalDinero = carrito.reduce((acc, item) => acc + (Number(item.precio) * item.cantidad), 0);
+
+      countEl.textContent = totalItems;
+      totalEl.textContent = `$${totalDinero.toFixed(2)}`;
+
+      if (carrito.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Tu carrito está vacío.</p>`;
+        return;
+      }
+
+      container.innerHTML = carrito.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.nombre} (Talla ${item.talla})</h4>
+            <p>$${Number(item.precio).toFixed(2)} c/u</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="cambiarCantidad(${idx}, -1)">-</button>
+            <span>${item.cantidad}</span>
+            <button class="qty-btn" onclick="cambiarCantidad(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function finalizarPedidoWhatsApp() {
+      if (carrito.length === 0) {
+        alert("Agrega al menos una prenda al carrito antes de enviar.");
+        return;
+      }
+
+      const nombre = document.getElementById("custName").value.trim();
+      const telefono = document.getElementById("custPhone").value.trim();
+      const direccion = document.getElementById("custAddress").value.trim();
+      const pago = document.getElementById("payMethod").value;
+
+      if (!nombre || !telefono || !direccion) {
+        alert("Por favor completa tu nombre, teléfono y dirección de entrega.");
+        return;
+      }
+
+      const detallePrendas = carrito
+        .map(i => `• ${i.cantidad}x ${i.nombre} [Talla ${i.talla}] - $${(Number(i.precio) * i.cantidad).toFixed(2)}`)
+        .join("\n");
+
+      const totalDinero = carrito.reduce((acc, i) => acc + (Number(i.precio) * i.cantidad), 0).toFixed(2);
+
+      // Guarda el pedido automáticamente en la pestaña "Pedidos" de Google Sheets
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          fecha: new Date().toLocaleDateString("es-SV"),
+          cliente: nombre,
+          telefono: telefono,
+          producto: carrito.map(i => `${i.cantidad}x ${i.nombre} (${i.talla})`).join(", "),
+          total: totalDinero,
+          estado: pago,
+          direccion: direccion
+        })
+      }).catch(err => console.error(err));
+
+      const mensaje = `Hola R-GUTZ, quiero realizar el siguiente pedido:\n\n` +
+        `${detallePrendas}\n\n` +
+        `*Total:* $${totalDinero}\n` +
+        `*Cliente:* ${nombre}\n` +
+        `*Teléfono:* ${telefono}\n` +
+        `*Dirección:* ${direccion}\n` +
+        `*Método de pago:* ${pago}`;
+
+      const urlWA = `https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(mensaje)}`;
+      window.open(urlWA, "_blank");
+    }
+
+    cargarCatalogo();
+  </script>
+</body>
+</html>
