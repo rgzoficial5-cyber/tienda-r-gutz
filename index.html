@@ -595,6 +595,17 @@
       actualizarCarritoUI();
     }
 
+    function calcularDescuento(items, cat) {
+      const grupos={interior:0,basico:0,deportivo:0};
+      items.forEach(i=>{
+        const p=cat.find(x=>x.id===i.id); if(!p)return;
+        const c=String(p.categoria||'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        if(['BOXER','BRIEF','THONG','JOCKSTRAP','ROPA INTERIOR'].includes(c)&&p.precio===12)grupos.interior+=i.cantidad;
+        if(c==='SHORT BASICO'&&p.precio===12)grupos.basico+=i.cantidad;
+        if(c==='SHORT DEPORTIVO'&&p.precio===15)grupos.deportivo+=i.cantidad;
+      });
+      return Math.floor(grupos.interior/3)*11+Math.floor(grupos.basico/2)*2+Math.floor(grupos.deportivo/2)*2;
+    }
     function actualizarCarritoUI() {
       const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
       cartCount.textContent = totalItems;
@@ -625,7 +636,14 @@
         cartItemsList.appendChild(div);
       });
 
-      cartTotal.textContent = "$" + suma.toFixed(2);
+      const descuento=calcularDescuento(carrito,productos);
+      if(descuento>0){
+        const nota=document.createElement('p');
+        nota.style.color='#bd9870';
+        nota.textContent='Subtotal $'+suma.toFixed(2)+' · Descuento promocional −$'+descuento.toFixed(2);
+        cartItemsList.appendChild(nota);
+      }
+      cartTotal.textContent = "$" + (suma-descuento).toFixed(2);
     }
 
     function modoCustom(v){custom=v;document.getElementById('customFields').hidden=!v;cartItemsList.hidden=v;cartItemsList.style.display=v?"none":"";cartTotal.parentElement.hidden=v;cartTotal.parentElement.style.display=v?'none':'';document.getElementById('submitOrderBtn').textContent=v?'Solicitar cotización':'Confirmar y enviar pedido';}
@@ -654,7 +672,7 @@
       const resumenProductos = carrito
         .map(item => `${item.cantidad}x ${item.nombre} (${item.talla})`)
         .join(", ");
-      const totalNumerico = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      const totalNumerico = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0)-calcularDescuento(carrito,productos);
 
       const datosCustom = custom ? {prenda:document.getElementById('customPrenda').value.trim(),talla:document.getElementById('customTalla').value,cantidad:Number(document.getElementById('customCantidad').value),diseno:document.getElementById('customDiseno').value.trim()} : null;
       if(custom && (!datosCustom.prenda || !datosCustom.diseno || !Number.isInteger(datosCustom.cantidad) || datosCustom.cantidad<1 || datosCustom.cantidad>30)) return alert('Completá los datos de personalización.');
@@ -679,7 +697,7 @@
         `Total estimado: $${totalNumerico.toFixed(2)}\n` +
         `Pago: ${metodoPago}\n` +
         `Entrega: ${direccion}`;
-      const urlWA = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeWA)}`;
+
       const ventanaWA = window.open("about:blank", "_blank"); // abrir durante el clic para evitar bloqueadores
       const boton = document.getElementById("submitOrderBtn");
       boton.disabled = true;
@@ -692,6 +710,8 @@
         const respuesta = await fetch(APPS_SCRIPT_URL, {method:"POST",body:formData});
         const resultado = await respuesta.json();
         if(!respuesta.ok || resultado.status!=="ok" || resultado.orderId!==orderId) throw new Error(resultado.message || "Registro no confirmado");
+        const mensajeConfirmado = !custom && typeof resultado.total==="number" ? mensajeWA.replace(`Total estimado: $${totalNumerico.toFixed(2)}`,`Total registrado: $${resultado.total.toFixed(2)}`) : mensajeWA;
+        const urlWA = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeConfirmado)}`;
         intento=null;
         if (ventanaWA) ventanaWA.location.href = urlWA;
         else window.location.href = urlWA;
