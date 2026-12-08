@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "visible": true,
+    "texto": "Estamos preparando nuestra apertura oficial · R‑GUTZ El Salvador"
+  },
+  "promociones": {
+    "interior": true,
+    "basicos": true,
+    "deportivos": true,
+    "conjuntos": true
+  },
+  "consulta": [
+    {
+      "id": "RG-006",
+      "nombre": "Jockstrap rojo",
+      "categoria": "JOCKSTRAP",
+      "descripcion": "Elástico geométrico negro y rojo. Vistas de frente y espalda.",
+      "imagen": "/assets/rg-006.jpg",
+      "colores": [
+        "Rojo"
+      ]
+    },
+    {
+      "id": "RG-007",
+      "nombre": "Bóxer cachetero",
+      "categoria": "BOXER",
+      "descripcion": "Corte cachetero. Consultá los colores y tallas disponibles.",
+      "imagen": "/assets/rg-007.jpg",
+      "colores": [
+        "Negro",
+        "Verde oscuro",
+        "Azul marino",
+        "Rosa",
+        "Turquesa"
+      ]
+    }
+  ]
+}
