@@ -33,6 +33,438 @@
         "Rosa",
         "Turquesa"
       ]
+    },
+    {
+      "id": "RG-008",
+      "nombre": "Bóxer amarillo claro con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/12prJqeJzyXTPGiMEYKjH0mFFA9Sn55Ga/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1dzbpkTMWlJSSFCf2egyEg5r5vSTFiVW2/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-009",
+      "nombre": "Bóxer amarillo claro con costuras",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1aYwqTTaOJOre0JWzZARwif_cnFzkDQcM/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1pzgUJRVWoqSgzHvQbsuAmTCxZ3b2cwVN/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-010",
+      "nombre": "Bóxer amarillo con paneles",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1xDhwp4h93Jf2Z7aQnRTD8TvdOckuKV8x/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1HM4f4jI7OGuVi8E9kK2pyOjR_bXGuBfI/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-011",
+      "nombre": "Bóxer amarillo con ribete celeste",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/14kL2TQ_xvOxd2LvFda3Ff7Qdv_alp1E4/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1S9aEQGTAIVSZMHS9vcQM3L-BwxU5Zvx0/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-012",
+      "nombre": "Bóxer azul con estrellas",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/14ORKv0c2TlJnTmnjK8M3a_gwLQzkRq0y/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1agWlgxyQtsj_prH-4X7sMs1r-5FdjYZb/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-013",
+      "nombre": "Bóxer azul jaspeado con cordón",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1tNaqSHBOJQamk5_1ju5A32zE9vZp-mKi/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1CzfPFZleSVH-Br_zWdoGKPg3vYLMdqAL/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-014",
+      "nombre": "Bóxer azul liso",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1gdgSAu1dHFUu_X4K2l43mqtdU4CeujeK/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1x8ZQ5Wd-un3RcyOX6W6SwjxNxokoL_jk/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-015",
+      "nombre": "Bóxer azul marino con panel de malla",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1NhswbrQ7aUvSUaxdnIECOgrMOtCBsyFq/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1hAsObFcbaaVDemY5rQJUVY1rYYcyvBwk/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-016",
+      "nombre": "Bóxer azul petróleo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1kkALQ2dD3ABILBWrDO3SgflPW_2_RKMD/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1CFWX79QRZxELKxa8uDSygeS8X7elke5S/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-017",
+      "nombre": "Bóxer azul turquesa",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1pWlehFLJ-0Dg5Qv8IwV47BItO_nA0Xei/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1vMm5xwh3RgWUOzEP1LDG6NxiKJeXNzGr/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-018",
+      "nombre": "Bóxer bicolor amarillo y rojo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/17nv0TdpfUGqjRFy1aPHUcz6C3hsd0bzG/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1byZS5H0P47s5v9q4tzdN7ADCZLMSIrwr/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-019",
+      "nombre": "Bóxer bicolor gris y amarillo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1S9SvP1U9lP1R5kFek0TTqy8ofcUQO5L0/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1nLIHyo3EsrVF58Ccf6PRrtHIQT0DKuEH/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-020",
+      "nombre": "Bóxer blanco con corazones verdes",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1rDNX5DiPB6NXuKZerfkQgJxyNP8RhYFu/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1-h4u1UOJNeAlNEylromrx3eL8-KkTgQ_/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-021",
+      "nombre": "Bóxer blanco con elástico rojo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1FJcK3cugTnBJibrb0f9D63_gJSAyGsnl/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1ypbVVoBiMTb6XsFAujcxE3RP8sVzGXBK/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-022",
+      "nombre": "Bóxer blanco con ribete amarillo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1GwAcFAR7F92PXablZxQgj4d3UsltjvAQ/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/11O3Al3B7qg16KT3QBy0Fs_MrGlhgYCZB/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-023",
+      "nombre": "Bóxer camuflado con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1PcjLgXAvlJ9s4EV2gYvjTZd3FqNtxTC_/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1uKVKsvRUtmPOA9IKZEEr-PGIV7aZXjDZ/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-024",
+      "nombre": "Bóxer camuflado con cordón",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1dzZ7OFk5dQkC3nuTDxukMIK6CNsWd3Sv/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1wSX65P35LrTxAsvsnQVc5eNsbsces-jE/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-025",
+      "nombre": "Bóxer geométrico granate y blanco",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/18h8QbFvfOy9CDwSn5gD0f2IwQrUWDKg_/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1nEg0RFVdRvDVSgN5ghru7bHNnPLOFQIq/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-026",
+      "nombre": "Bóxer geométrico naranja",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1NqnVtb2VBr2zrKqcD-d61fQRUTO0jGEU/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1yre_OtVafn7qdIxg0NSuVZHFOqnE7TGT/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-027",
+      "nombre": "Bóxer gris con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1rOM_xtHQ3KSn0C1oP1E7czkDSYCrTAIi/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1Pbrw6eQ9h3xqSwifTNm-_VHdp2m5UFLt/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-028",
+      "nombre": "Bóxer gris con estampado pequeño",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1Syw7J4rokUEpAZpGHhcyq9oRqQTiwyLX/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1b6XqvJuLUTtefk2eMah3CqQWhY-8vdCD/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-029",
+      "nombre": "Bóxer gris con franja rosa",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1IpC8FqC7owLTAZJ7S7PCEyWBomoaxPze/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1t5ax207p1dWMsCZW5Sp9NsG8_qVcYC5-/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-030",
+      "nombre": "Bóxer gris con panel lateral blanco",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1bTV_PgUp9U1kbAx5dyOKq4I3pHexhq_8/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1QIOxSP_-95J8pqQn4_oa5S2KppuyNsa0/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-031",
+      "nombre": "Bóxer largo amarillo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1XiD4rDwBLs2Aqi2oYw-f4r8pxO0aKsOg/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1j-lrlbM3PF3_KkMfKvD2IiM9OAlLZgFY/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-032",
+      "nombre": "Bóxer largo azul petróleo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1lSW-7tHLDEI9l_Vt8k9btBX938yPq-sr/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1ZA5UPfnFg9iGHC11CjBFGImfhXR05VuN/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-033",
+      "nombre": "Bóxer largo gris jaspeado",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1wHdiIHdUtbd-WtviDHgS4nSkFx1tkS_g/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/13BdamtD0pDN4VwHcf9pU7IkvD71eD33R/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-034",
+      "nombre": "Bóxer largo negro liso",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1bfDRK5bPy4atf84fJesqmrk9K-gL9kCD/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1b1xg6KD53Vr55ZCBzbrzzNlcGRbNCK7h/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-035",
+      "nombre": "Bóxer largo verde oliva",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1Fcv77Zo9s5zPagvHKOVvgVe5yCng7hsl/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1lxigj7Zm782QLjEAt1nIgX0nIREUprSS/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-036",
+      "nombre": "Bóxer naranja con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1_tV3GlQg8tTMgEa-SUrXWQNxkQAOJcVB/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1i8-OdShRQR7sEJ8bjB_nrrYwJtZ5Y7c2/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-037",
+      "nombre": "Bóxer naranja con costuras",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1XiEEiQpgQvERHVQokbXpurDAnmtrLQal/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1tKRFcTNmTWJalwreKmsKXPanXIo4JxRJ/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-038",
+      "nombre": "Bóxer naranja con elástico estampado",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1P4K7f27wqHwCYSEkRHIeP8cpNt-nnd8q/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1Bwb8a8M0K-GXBA7qMcqofoJo49gk7oK9/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-039",
+      "nombre": "Bóxer naranja con ribete negro",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1ouSbymI26-yhUwuJlu1-s5HExZh_DSpo/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1pONqVL8dFhoY2My0BCCs1rBhai9fvZuV/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-040",
+      "nombre": "Bóxer naranja rojizo con paneles",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1kRETvCEzdeyKS-yYvnReGvUa68Dj5LEO/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1axus_77zSlsZl0EVw3diR_7R65ds7rce/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-041",
+      "nombre": "Bóxer negro brillante con panel de malla",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1AmLbDRp0-LtP-rsELvTHM0Od7uM4w567/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1vAZSfM16gvxMjX-SjyQsVUZSe52XjHsi/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-042",
+      "nombre": "Bóxer negro con panel geométrico",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/10LL4y-Oz75USbV2QdWfPr61HkY_QS3rt/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1m0FCZorXNNgpUtQzpbIFpDVmquXLrO5A/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-043",
+      "nombre": "Bóxer negro con panel lateral blanco",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1ybnVEROlh9YXFie7C-1X3d-WS6_AQRJE/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1I_S91c3tOuDfk5kF2WuWaRUqUwbqBkrk/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-044",
+      "nombre": "Bóxer negro con panel turquesa",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/12W3rRXudGH1RPaZs7PWrDl0HIFzR8ZTZ/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1KyscLWVW73ix4w02s2XOFcizQbXPHrRN/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-045",
+      "nombre": "Bóxer negro con paneles translúcidos",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1gAa-5f2cehzMJw4re-c7MWg1Law-Cico/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1PTQczugKys9QG-5U6GKJD0fU5QK_Jk5i/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-046",
+      "nombre": "Bóxer negro con rayas blancas",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1Cn5LnwJrMp2qpmmr5BXTDBfNCB33JHQX/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1SwILGm-x_1iK9V2iaCtXVP6tpyA62ciD/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-047",
+      "nombre": "Bóxer negro de malla",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1Cvc1HZT_KCMTQfwArJGbKjbQS3JJ43il/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1UjKC_ZOwBArxcwozpQxRD5wHkk7cNVgX/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-048",
+      "nombre": "Bóxer negro semitransparente",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/163_Fltl4v5S4_HXknz5B70dwf077N01I/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1ky1_dJ720bK58_pGOKHilcuSN76fS0Ce/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-049",
+      "nombre": "Bóxer rojo con detalle negro",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1U5atNIVCHwMmUVHYJl40clAwQAyaOZUo/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1TMeRe-BjVfftkxJwC1I1vuhUamOwwSEv/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-050",
+      "nombre": "Bóxer rojo con rayas estampadas",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/11WT0L3MNgj5EY8D0j_w4HVIiRnbIn8S4/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/13LY6QtnYY8QUWyx18HYR9rPsK28IzNH-/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-051",
+      "nombre": "Bóxer rojo liso",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1NP2XSS_GZ8wOjtB9uzLYJpn8TJ2ecVM5/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1YuWU4LC9_mibESwYvLK1Y9F4245vKIvh/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-052",
+      "nombre": "Bóxer rojo oscuro con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1QxsbZtDuGfib0KMQY_wtwfqORUdgW8RZ/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1cmAGqdATNbwkbeIXFJPOaMLFSpMsYeF8/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-053",
+      "nombre": "Bóxer rojo oscuro con costuras",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1iqeWNnYCuyNHw742oewdmjIl7wj-QXHe/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1gNXfKwLhiCtYvnRdurhuBCqBiq9Gfq4W/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-054",
+      "nombre": "Bóxer turquesa a rayas",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1fD9AYWzzWS0mdgipIgPIPV4BTS6Nzw33/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1pVCg_2HUs9R24b2J79uU77KWaB2vr6ns/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-055",
+      "nombre": "Bóxer turquesa estampado",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1ZR5lCqldVRcwVSuEeHUlqrI_6sJVHsWu/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1o2uO9G3uEllIgO4utgyg6QHHOYo7Mzmb/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-056",
+      "nombre": "Bóxer verde con costuras",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1nJWquKEZTJonwWnAnG8fcyPQzWSo9mZj/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1Z1i0ntGXTatq8ZqFVSi1zhoOWrW_iXx5/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-057",
+      "nombre": "Bóxer verde oliva con elástico geométrico",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1li9RnXbpo_gQlVOcVzjxMOj5pmxGWJLK/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1gy3CaSN2vT_gpgdDUy6KH5gOnVgH7qjN/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-058",
+      "nombre": "Bóxer verde petróleo",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1ch4mEAH0chWx4WxNDtaTn4VYpFqY2cmR/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1bdCFE7LvZy8uTt7yQgDmKa_TpOqevtEa/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-059",
+      "nombre": "Bóxer zigzag rosa",
+      "categoria": "BOXER",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1nFaaFSghpLSEHjZqygURqkivcSaZPmbX/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1nn-fHiCD5aTdy5FmalvtOPz9M6ZwDw5z/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-060",
+      "nombre": "Bóxer estampado multicolor",
+      "categoria": "POKEMON",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1Q7pqQBZ8mzgoC11lR-hqbKkGsFYV8yGR/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/18pkGpDawC4zU4kSsBGJXhIPnSiNyPzY_/view?usp=drivesdk"
+    },
+    {
+      "id": "RG-061",
+      "nombre": "Bóxer negro con estampado multicolor",
+      "categoria": "POKEMON",
+      "descripcion": "Consultá precio, colores y tallas disponibles.",
+      "frente": "https://drive.google.com/file/d/1g1wVps-0iJ_xF4GPfryevEF3J7QOeD7J/view?usp=drivesdk",
+      "espalda": "https://drive.google.com/file/d/1Ouo_YWE14lp03TOwg9AE-9DRX0NMq7Rw/view?usp=drivesdk"
     }
   ]
 }
