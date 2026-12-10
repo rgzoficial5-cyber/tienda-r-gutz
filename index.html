@@ -97,7 +97,8 @@ async function loadConfig(){
   $('nav').querySelector('[data-page="regalos"]').hidden=!rewardsEnabled;
   refresh();
 }
-async function load(){try{const r=await fetch(API,{cache:'no-store'});const a=await r.json();if(!r.ok||!Array.isArray(a))throw Error();products=a;$('load').textContent=a.length?'':'No hay prendas disponibles.';updateCatalog()}catch(e){$('load').textContent='No pudimos cargar el catálogo. Recargá la página o consultanos por WhatsApp.'}}
+let catalogLoading=false,catalogSnapshot=null;
+async function load(){if(catalogLoading)return;catalogLoading=true;try{const r=await fetch(API,{cache:'no-store'});const a=await r.json();if(!r.ok||!Array.isArray(a))throw Error();const snapshot=JSON.stringify(a);$('load').textContent=a.length?'':'No hay prendas disponibles.';if(snapshot!==catalogSnapshot){if(busy||$('cart').open||($('products').contains(document.activeElement)&&document.activeElement.matches('select,button')))return;products=a;catalogSnapshot=snapshot;updateCatalog()}}catch(e){$('load').textContent=catalogSnapshot===null?'No pudimos cargar el catálogo. Recargá la página o consultanos por WhatsApp.':'No pudimos actualizar el catálogo. Mostramos la última información recibida.'}finally{catalogLoading=false}}
 function catalogCards(source){
   const swimCodes=['RG-002','RG-003'];
   const swim=swimCodes.map(id=>source.find(p=>p.id===id&&String(p.categoria).toUpperCase()==='SWIM')).filter(Boolean);
@@ -126,5 +127,8 @@ refresh();
 load();
 loadSiteContent();
 loadConfig();
-window.addEventListener('focus',loadConfig);
+function refreshStore(){if(document.visibilityState==='visible'){loadConfig();load()}}
+window.addEventListener('focus',refreshStore);
+document.addEventListener('visibilitychange',refreshStore);
+setInterval(refreshStore,120000);
 </script></body></html>
