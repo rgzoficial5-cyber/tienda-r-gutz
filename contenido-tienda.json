@@ -1,0 +1,27 @@
+{
+  "banner": {
+    "visible": true,
+    "texto": "Estamos preparando nuestra apertura oficial · R‑GUTZ El Salvador"
+  },
+  "promociones": {
+    "interior": true,
+    "basicos": true,
+    "deportivos": true,
+    "conjuntos": true
+  },
+  "consulta": [
+    {
+      "id": "RG-BX-001",
+      "nombre": "Bóxer amarillo claro con bragueta de botones",
+      "categoria": "BOXER",
+      "descripcion": "Bóxer amarillo claro con botón frontal.",
+      "imagen": "/assets/rg-bx-001-frente.jpg",
+      "frente": "/assets/rg-bx-001-frente.jpg",
+      "espalda": "/assets/rg-bx-001-espalda.jpg",
+      "colores": [
+        "Amarillo claro"
+      ],
+      "visible": true
+    }
+  ]
+}
