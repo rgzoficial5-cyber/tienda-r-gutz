@@ -6,7 +6,7 @@ if (!root) return;
 const types = {
  boxer:{label:'Bóxer',fabrics:['algodon','micro','lycra'],cut:'interior'},
  brief:{label:'Brief',fabrics:['algodon','micro','lycra'],cut:'interior'},
- trusa:{label:'Trusa',fabrics:['algodon','micro','lycra'],cut:'interior'},
+ trusa:{label:'Trusa',fabrics:['algodon','micro','lycra'],cut:'interior',waist:'ribete'},
  hilo:{label:'Hilo',fabrics:['micro','lycra','algodon'],cut:'interior'},
  jock:{label:'Jockstrap',fabrics:['micro','lycra','algodon'],cut:'interior'},
  short:{label:'Short deportivo',fabrics:['micro','lycra'],cut:'short'},
@@ -15,7 +15,7 @@ const types = {
  camisa:{label:'Camiseta',fabrics:['algodon','micro','lycra'],cut:'top'}
 };
 const fabrics={algodon:{label:'Algodón elástico',detail:'Suave, para uso diario'},micro:{label:'Microfibra elástica',detail:'Ligera, para movimiento'},lycra:{label:'Tejido elástico tipo lycra',detail:'Ajuste flexible'},bano:{label:'Tejido elástico para baño',detail:'Requiere confirmación de resistencia al agua y cloro'}};
-const colors=[['Negro','#202125'],['Blanco','#f4f2ea'],['Rojo','#b92a37'],['Azul eléctrico','#2454ad'],['Azul marino','#1b2848'],['Esmeralda','#20765b'],['Fucsia','#bb397d'],['Gris','#9a9c9f'],['Morado','#69448d'],['Beige','#b89e80']];
+const colors=[['Negro','#202125'],['Blanco','#f4f2ea'],['Rojo','#b92a37'],['Azul eléctrico','#2454ad'],['Azul marino','#1b2848'],['Esmeralda','#20765b'],['Fucsia','#bb397d'],['Gris','#9a9c9f'],['Morado','#69448d'],['Beige','#b89e80'],['Salmón','#e59a81']];
 const bands=[['Negro','#17171b'],['Rojo','#a92233'],['Plata','#7d828a'],['Azul','#244ac1'],['Dorado','#b18c46'],['Al tono','']];
 const modes={inspire:'Inspirame',catalog:'Modificá una prenda',idea:'Contanos tu idea',free:'Creá desde cero'};
 const palettes=[{name:'Nocturno',style:'Elegante',color:0,band:4,accent:7,pattern:'liso'},{name:'Pulso',style:'Deportivo',color:3,band:0,accent:1,pattern:'contraste'},{name:'Esencial',style:'Minimalista',color:1,band:0,accent:7,pattern:'liso'},{name:'Indomable',style:'Atrevido',color:8,band:1,accent:6,pattern:'contraste'},{name:'Marea',style:'Deportivo',color:4,band:3,accent:1,pattern:'contraste'}];
@@ -26,7 +26,7 @@ const opt=(value,label)=>{const o=document.createElement('option');o.value=value
 const fill=(node,entries,value)=>{node.replaceChildren(...entries.map(([v,l])=>opt(v,l)));if(entries.some(([v])=>v===value))node.value=value};
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const categoryType=s=>{s=normalize(s);if(/banador|sunga|swim/.test(s))return 'sunga';if(/jock|suspensor/.test(s))return 'jock';if(/hilo|thong|tanga/.test(s))return 'hilo';if(/brief/.test(s))return 'brief';if(/trusa|truza/.test(s))return 'trusa';if(/boxer/.test(s))return 'boxer';if(/mini.?short/.test(s))return 'mini';if(/short|bermuda/.test(s))return 'short';if(/camiseta|centro/.test(s))return 'camisa';return ''};
-const accessories=t=>types[t].cut==='top'?[['ninguno','Sin accesorios'],['contraste','Ribete al contraste']]:t==='sunga'?[['ninguno','Sin accesorios'],['cordon','Cordón (por revisar)']]:types[t].cut==='short'?[['ninguno','Sin accesorios'],['cordon','Cordón'],['contraste','Ribete al contraste']]:[['ninguno','Sin accesorios'],['contraste','Ribete al contraste'],['laterales','Tiras laterales (por revisar)']];
+const accessories=t=>t==='trusa'?[['ninguno','Sin accesorios']]:types[t].cut==='top'?[['ninguno','Sin accesorios'],['contraste','Ribete al contraste']]:t==='sunga'?[['ninguno','Sin accesorios'],['cordon','Cordón (por revisar)']]:types[t].cut==='short'?[['ninguno','Sin accesorios'],['cordon','Cordón'],['contraste','Ribete al contraste']]:[['ninguno','Sin accesorios'],['contraste','Ribete al contraste'],['laterales','Tiras laterales (por revisar)']];
 function constrain(){if(!types[state.type])state.type='boxer';if(!types[state.type].fabrics.includes(state.fabric))state.fabric=types[state.type].fabrics[0];if(state.pattern==='sublimado'&&state.fabric==='algodon')state.pattern='liso';if(!accessories(state.type).some(x=>x[0]===state.accessory))state.accessory='ninguno'}
 const css=document.createElement('style');
 css.textContent=`
@@ -44,7 +44,7 @@ root.innerHTML=`
 <div class="lab-card" id="labInspire"><h3>Encontrá tu estilo</h3><div class="lab-two"><label>¿Qué te gusta?<select id="labStyle"><option>Elegante</option><option>Deportivo</option><option>Minimalista</option><option>Atrevido</option><option>Sorprendeme</option></select></label><label>¿Para qué ocasión?<select id="labOccasion"><option>Diario</option><option>Deporte</option><option>Especial</option><option>Playa y piscina</option></select></label></div><div class="lab-palette" id="labPalettes"></div><p class="lab-note">Elegí una combinación y ajustala si querés.</p></div>
 <div class="lab-card" id="labCatalog" hidden><h3>Elegí una prenda del catálogo</h3><label>Modelo<select id="labBase"></select></label><img id="labBaseImage" class="lab-base-img" alt="Modelo de referencia" hidden><p class="lab-note" id="labBaseNote"></p></div>
 <div class="lab-card" id="labIdea" hidden><h3>¿Qué estás imaginando?</h3><p class="lab-note">No hace falta saber de moda. Podemos ayudarte a encontrar una combinación.</p><label>Tu idea<textarea id="labIdeaText" maxlength="400" placeholder="Quiero algo azul oscuro con detalles plateados…"></textarea></label><label>Enlace de referencia (opcional)<input id="labReference" type="url" maxlength="250" placeholder="https://…"></label><p class="lab-note">También podés enviar una imagen por WhatsApp cuando registres tu solicitud. No subas fotos privadas.</p><button id="labSuggest" type="button">Sugerirme una combinación</button></div>
-<div class="lab-card"><h3>Tu prenda</h3><div class="lab-two"><label>Tipo de prenda<select id="labType"></select></label><label>Preferencia de tela<select id="labFabric"></select></label></div><p class="lab-note" id="labFabricNote"></p><label>Color principal</label><div id="labColors" class="lab-swatches" role="group" aria-label="Color principal"></div><div id="labBandGroup"><label>Color de elástico</label><div id="labBands" class="lab-swatches" role="group" aria-label="Color de elástico"></div></div><div class="lab-two"><label>Acabado<select id="labPattern"><option value="liso">Liso</option><option value="contraste">Panel / detalle en contraste</option><option value="sublimado">Motivo sublimado por definir</option></select></label><label>Accesorios<select id="labAccessory"></select></label></div><div id="labAccentGroup"><label>Color de detalle</label><div id="labAccents" class="lab-swatches" role="group" aria-label="Color de detalle"></div></div><p id="labCompatibility" class="lab-note"></p></div>
+<div class="lab-card"><h3>Tu prenda</h3><div class="lab-two"><label>Tipo de prenda<select id="labType"></select></label><label>Preferencia de tela<select id="labFabric"></select></label></div><p class="lab-note" id="labFabricNote"></p><label>Color principal</label><div id="labColors" class="lab-swatches" role="group" aria-label="Color principal"></div><div id="labBandGroup"><label id="labBandLabel">Color de elástico</label><div id="labBands" class="lab-swatches" role="group" aria-label="Color de elástico"></div></div><div class="lab-two"><label>Acabado<select id="labPattern"><option value="liso">Liso</option><option value="contraste">Panel / detalle en contraste</option><option value="sublimado">Motivo sublimado por definir</option></select></label><label>Accesorios<select id="labAccessory"></select></label></div><div id="labAccentGroup"><label>Color de detalle</label><div id="labAccents" class="lab-swatches" role="group" aria-label="Color de detalle"></div></div><p id="labCompatibility" class="lab-note"></p></div>
 <div class="lab-card"><h3>Prepará tu solicitud</h3><div class="lab-two"><label>Talla<select id="labSize"></select></label><label>Cantidad<input id="labQuantity" type="number" min="1" max="30" value="1" required></label></div><label>Nombre de tu diseño (opcional)<input id="labName" maxlength="60" placeholder="Mi colección"></label><label>Detalles adicionales (opcional)<textarea id="labNotes" maxlength="300" placeholder="Contanos si querés algún ajuste especial"></textarea></label><div class="lab-outfit"><input type="checkbox" id="labOutfit"><label for="labOutfit">Quiero una propuesta de outfit que combine con esta prenda</label></div><div class="lab-finish"><strong>Precio y disponibilidad por confirmar</strong><p class="lab-note">Revisamos existencias, compatibilidad exacta, precio y plazo antes de confeccionar. No se realiza ningún cobro aquí.</p></div><div class="lab-actions"><button type="submit">Solicitar cotización</button><button type="button" id="labSave">Guardar diseño</button></div><p id="labStatus" role="status" aria-live="polite"></p></div>
 </form></div>`;
 fill($l('labType'),Object.entries(types).map(([k,v])=>[k,v.label]),state.type);
@@ -56,11 +56,13 @@ function sync(){
  fill($l('labAccessory'),accessories(state.type),state.accessory);
  $l('labFabricNote').textContent=fabrics[state.fabric].detail+' · disponibilidad por confirmar.';
  $l('labBandGroup').hidden=types[state.type].cut==='top';
+ const trim=types[state.type].waist==='ribete';$l('labBandLabel').textContent=trim?'Color del ribete elástico fino':'Color de elástico';$l('labBands').setAttribute('aria-label',$l('labBandLabel').textContent);
  $l('labAccentGroup').hidden=state.pattern==='liso'&&state.accessory==='ninguno';
  swatches('labColors',colors,'color');swatches('labBands',bands,'band');swatches('labAccents',colors,'accent');
  $l('labPreviewName').textContent=types[state.type].label+' · '+colors[state.color][0];
- $l('labPreviewDetail').textContent=fabrics[state.fabric].label+' · Talla '+state.size;
+ $l('labPreviewDetail').textContent=fabrics[state.fabric].label+' · Talla '+state.size+(trim?' · Cintura baja y ribete fino':'');
  let notice='Combinaciones orientativas de tejidos elásticos adecuados para este corte.';if(state.fabric==='algodon')notice+=' Para sublimación directa, elegí una tela compatible de base poliéster; verificaremos su composición.';
+ if(trim)notice='Trusa R-GUTZ: cintura baja, laterales finos y ribete elástico cosido, sin pretina ancha. '+notice;
  if(state.pattern==='sublimado')notice+=' El sublimado requiere confirmar composición apta y color base; podemos recomendar una alternativa.';
  if(state.accessory==='laterales'||state.type==='sunga')notice+=' Este detalle requiere revisión técnica antes de aprobar.';
  $l('labCompatibility').textContent=notice;
@@ -86,7 +88,7 @@ function draw(){
  const shapes={
  boxer:'M150 164 Q350 184 550 164 L580 472 Q490 505 385 476 L350 359 L315 476 Q210 505 120 472 Z',
  brief:'M150 164 Q350 184 550 164 L565 260 Q466 294 414 385 Q350 440 286 385 Q234 294 135 260 Z',
- trusa:'M150 164 Q350 184 550 164 L568 285 Q465 309 415 425 Q350 468 285 425 Q235 309 132 285 Z',
+ trusa:'M145 170 C210 191 270 222 350 226 C430 222 490 191 555 170 L560 204 C506 219 462 254 428 306 C401 348 392 398 376 437 Q350 451 324 437 C308 398 299 348 272 306 C238 254 194 219 140 204 Z',
  hilo:'M150 164 Q350 184 550 164 L550 205 Q445 236 394 382 Q350 432 306 382 Q255 236 150 205 Z',
  jock:'M150 164 Q350 184 550 164 L545 214 Q456 237 403 360 Q350 414 297 360 Q244 237 155 214 Z',
  short:'M140 164 Q350 184 560 164 L605 510 Q495 532 380 510 L350 362 L320 510 Q205 532 95 510 Z',
@@ -100,7 +102,13 @@ function draw(){
  if(state.pattern==='sublimado'){ctx.globalAlpha=.18;ctx.strokeStyle=accent;ctx.lineWidth=12;for(let x=-300;x<800;x+=52){ctx.beginPath();ctx.moveTo(x,520);ctx.lineTo(x+350,130);ctx.stroke()}ctx.globalAlpha=1}
  const g=ctx.createLinearGradient(120,0,580,0);g.addColorStop(0,'#0006');g.addColorStop(.22,'#fff2');g.addColorStop(.5,'#0001');g.addColorStop(.73,'#fff1');g.addColorStop(1,'#0007');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle='#ffffff30';ctx.lineWidth=3;ctx.stroke(shape);ctx.restore();
- if(types[state.type].cut!=='top'){const waistband=new Path2D('M150 164 Q350 184 550 164 L557 214 Q350 237 143 214 Z');ctx.fillStyle=band;ctx.fill(waistband);ctx.strokeStyle='#ffffff65';ctx.lineWidth=2;ctx.stroke(waistband);ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.fillStyle=state.band===4||state.band===2?'#111':'#fff';ctx.fillText('R-GUTZ',350,207)}
+ if(types[state.type].waist==='ribete'){
+  // Trusa R-GUTZ: contorno con elástico estrecho integrado, sin banda superior.
+  ctx.save();ctx.clip(shape);ctx.strokeStyle=band;ctx.lineWidth=15;ctx.lineJoin='round';ctx.stroke(shape);
+  ctx.strokeStyle='#ffffff38';ctx.lineWidth=1.6;ctx.setLineDash([3,5]);ctx.stroke(shape);ctx.restore();
+  // Costura del panel frontal, sutil, sin añadir otra pieza ni pretina.
+  ctx.save();ctx.clip(shape);ctx.strokeStyle='#0003';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(350,230);ctx.bezierCurveTo(371,280,370,360,350,438);ctx.stroke();ctx.strokeStyle='#fff3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(347,230);ctx.bezierCurveTo(367,280,366,360,347,438);ctx.stroke();ctx.restore();
+ }else if(types[state.type].cut!=='top'){const waistband=new Path2D('M150 164 Q350 184 550 164 L557 214 Q350 237 143 214 Z');ctx.fillStyle=band;ctx.fill(waistband);ctx.strokeStyle='#ffffff65';ctx.lineWidth=2;ctx.stroke(waistband);ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.fillStyle=state.band===4||state.band===2?'#111':'#fff';ctx.fillText('R-GUTZ',350,207)}
  if(types[state.type].cut==='top'){ctx.fillStyle=accent;ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText('R-GUTZ',350,254)}
  if(state.type==='jock'){ctx.strokeStyle=body;ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(164,214);ctx.quadraticCurveTo(190,372,320,390);ctx.moveTo(536,214);ctx.quadraticCurveTo(510,372,380,390);ctx.stroke()}
  if(state.accessory==='cordon'){ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(350,221);ctx.quadraticCurveTo(315,245,345,267);ctx.moveTo(350,221);ctx.quadraticCurveTo(385,245,355,267);ctx.stroke()}
@@ -127,7 +135,7 @@ $l('labRestore').onclick=()=>{try{const d=JSON.parse(localStorage.getItem(prefix
 try{$l('labRestore').hidden=!localStorage.getItem(prefix)}catch(e){}
 function makeCustom(){
  const t=readText(),base=state.mode==='catalog'?products.find(p=>String(p.id)===state.base):null;
- const detail=['R-GUTZ LAB | '+modes[state.mode],t.name?'Nombre: '+t.name:'','Prenda: '+types[state.type].label,'Tela solicitada: '+fabrics[state.fabric].label,'Color: '+colors[state.color][0],types[state.type].cut==='top'?'':'Elástico: '+bands[state.band][0],'Acabado: '+$l('labPattern').selectedOptions[0].textContent,'Detalle: '+colors[state.accent][0],'Accesorios: '+$l('labAccessory').selectedOptions[0].textContent,base?'Base de catálogo: '+String(base.id).slice(0,70)+' / '+String(base.nombre).slice(0,100):'',state.mode==='idea'&&t.idea?'Idea: '+t.idea:'',state.mode==='idea'&&t.reference?'Referencia: '+t.reference:'',t.notes?'Notas: '+t.notes:'',state.outfit?'Solicita propuesta de outfit adicional (cotizar aparte).':'','Sujeto a revisión de disponibilidad, factibilidad, precio y plazo.'].filter(Boolean).join('\n');
+ const detail=['R-GUTZ LAB | '+modes[state.mode],t.name?'Nombre: '+t.name:'','Prenda: '+types[state.type].label,'Tela solicitada: '+fabrics[state.fabric].label,'Color: '+colors[state.color][0],types[state.type].cut==='top'?'':types[state.type].waist==='ribete'?'Ribete elástico fino cosido: '+bands[state.band][0]+' (sin pretina ancha)':'Elástico: '+bands[state.band][0],'Acabado: '+$l('labPattern').selectedOptions[0].textContent,'Detalle: '+colors[state.accent][0],'Accesorios: '+$l('labAccessory').selectedOptions[0].textContent,base?'Base de catálogo: '+String(base.id).slice(0,70)+' / '+String(base.nombre).slice(0,100):'',state.mode==='idea'&&t.idea?'Idea: '+t.idea:'',state.mode==='idea'&&t.reference?'Referencia: '+t.reference:'',t.notes?'Notas: '+t.notes:'',state.outfit?'Solicita propuesta de outfit adicional (cotizar aparte).':'','Sujeto a revisión de disponibilidad, factibilidad, precio y plazo.'].filter(Boolean).join('\n');
  return {prenda:'LAB - '+types[state.type].label,talla:state.size,cantidad:t.quantity,diseno:detail}
 }
 $l('labForm').onsubmit=e=>{e.preventDefault();if(busy||validandoApertura)return;const t=readText();if(state.mode==='catalog'&&!products.some(p=>String(p.id)===state.base)){message('Seleccioná un modelo del catálogo o elegí otro modo.');return}if(state.mode==='idea'&&t.reference&&!/^https:\/\//i.test(t.reference)){message('El enlace de referencia debe comenzar con https://.');return}if(!Number.isInteger(t.quantity)||t.quantity<1||t.quantity>30){message('Elegí entre 1 y 30 prendas.');return}const data=makeCustom();if(data.diseno.length>1500){message('Acortá los detalles para que podamos enviar la ficha completa.');return}
