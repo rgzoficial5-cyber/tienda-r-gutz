@@ -5,7 +5,16 @@
 .size-guide{width:100%;max-width:620px;border-collapse:collapse;background:#fffaf1;border:1px solid #d9cbb8;margin:20px 0}.size-guide th,.size-guide td{padding:12px 16px;text-align:left;border-bottom:1px solid #d9cbb8}.size-guide thead{background:#191b18;color:#fffaf1}.size-guide tbody tr:nth-child(even){background:#f1eade}.size-guide tbody th{font-weight:650}.size-guide td{text-align:center}.size-guide thead th:last-child{text-align:center}
 
 .size-guide-layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;max-width:1030px;margin:24px 0}.size-guide-figure{min-width:0;margin:0;border:1px solid #d9cbb8;background:#fffaf1;border-radius:8px;overflow:hidden}.size-guide-figure img{display:block;width:100%;height:auto}.size-guide-figure figcaption{padding:14px 16px;font-size:.9rem;color:#535a43;border-top:1px solid #d9cbb8}.size-guide-data{min-width:0}.size-guide-data .size-guide{max-width:none;margin:0 0 16px}.size-guide-data .note{margin:0}@media(max-width:680px){.size-guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}.size-guide-figure{max-width:380px;width:100%;justify-self:center}.size-guide th,.size-guide td{padding:10px 12px}}
-</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="multimedia.js?v=1" defer></script></head><body>
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="multimedia.js?v=1" defer></script>
+<style id="rgutz-motion-style">
+.rgutz-fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1000;contain:strict}
+.rgutz-fx *{position:absolute;pointer-events:none;user-select:none}
+.rgutz-fx .rgutz-flower{width:46px;height:46px;transform:translate(-50%,-50%)}
+.rgutz-fx .rgutz-petal{width:13px;height:23px;border-radius:80% 80% 60% 60%;background:var(--petal,#d4af77);left:16.5px;top:0;transform-origin:50% 100%;opacity:.94}
+.rgutz-fx .rgutz-heart{width:11px;height:11px;border-radius:50%;background:#f6e8c8;left:17.5px;top:17.5px;box-shadow:0 0 8px #d4af77}
+@media(prefers-reduced-motion:reduce){.rgutz-fx{display:none!important}}
+</style>
+</head><body>
 <header><strong class="brand">R-GUTZ <small style="display:block;font-size:11px">ALMA LIBRE</small></strong><button id="openCart">Carrito (<span id="count">0</span>)</button></header>
 <nav id="nav" aria-label="Navegación"></nav><main>
 <section id="inicio"><div class="hero"><small>DISEÑO Y CONFECCIÓN · EL SALVADOR</small><h1>No naciste para encajar. Naciste para ser vos.</h1><p>Tu cuerpo. Tu estilo. Tu libertad.</p><button class="cta" data-page="tienda">Explorá la colección</button> <button data-page="lab">Creá tu diseño</button></div><h2>Sin moldes. Sin etiquetas. Sin límites.</h2><p>Prendas con identidad propia, para cuerpos reales.</p></section>
@@ -166,5 +175,76 @@ updateRecoveryPanels();
 
 $('cart').addEventListener('cancel',e=>{if(busy||validandoApertura)e.preventDefault()});
 load();void cargarApertura();setInterval(()=>{if($('cart').open&&!busy&&!validandoApertura)void cargarApertura();},60000);
-</script><script src="lab.js?v=3" defer></script></body></html>
+</script><script src="lab.js?v=3" defer></script>
+<script id="rgutz-motion">
+(()=>{
+  'use strict';
+  if(!Element.prototype.animate)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const palette=['#d4af77','#8c9b70','#f6e8c8','#c98768'];
+  let turn=0,layer=null;
+  const active=()=>!reduced.matches;
+  function overlay(){
+    if(!layer){layer=document.createElement('div');layer.className='rgutz-fx';layer.setAttribute('aria-hidden','true');document.body.append(layer)}
+    return layer;
+  }
+  function node(x,y,styles,parent){
+    const n=document.createElement('span');Object.assign(n.style,{left:x+'px',top:y+'px'},styles||{});(parent||overlay()).append(n);return n;
+  }
+  function play(n,frames,duration,delay=0){
+    n.animate(frames,{duration,delay,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
+    setTimeout(()=>n.remove(),duration+delay+80);
+  }
+  function burst(x,y){
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6,d=28+(i%3)*18;
+      const n=node(x,y,{width:i%3===0?'7px':'4px',height:i%3===0?'7px':'4px',borderRadius:'50%',background:palette[i%4],boxShadow:'0 0 5px '+palette[i%4]});
+      play(n,[{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.12)',opacity:0}],530);
+    }
+  }
+  function star(x,y){
+    const dir=x>innerWidth/2?-1:1,dx=dir*Math.min(170,innerWidth*.38),dy=54;
+    const n=node(x,y,{width:'23px',height:'23px',fontSize:'25px',lineHeight:'23px',color:'#d4af77',textShadow:'0 0 9px #f6e8c8'});
+    n.textContent='✦';
+    play(n,[{transform:'translate(-50%,-50%) scale(.35)',opacity:0},{transform:'translate('+dx*.2+'px,'+dy*.2+'px) scale(1.1)',opacity:1,offset:.25},{transform:'translate('+dx+'px,'+dy+'px) scale(.25)',opacity:0}],720);
+    for(let i=1;i<=5;i++){
+      const t=node(x+dx*i/7,y+dy*i/7,{width:(8-i)+'px',height:(8-i)+'px',borderRadius:'50%',background:palette[i%4]});
+      play(t,[{opacity:0,transform:'scale(.2)'},{opacity:.95,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(.15)'}],440,i*65);
+    }
+  }
+  function flower(x,y){
+    const n=node(x,y,{});n.className='rgutz-flower';
+    for(let i=0;i<6;i++){const p=node(16.5,0,{},n);p.className='rgutz-petal';p.style.setProperty('--petal',palette[i%4]);p.animate([{transform:'rotate('+(i*60)+'deg) scale(.08)'},{transform:'rotate('+(i*60)+'deg) scale(1)'}],{duration:370,delay:i*25,fill:'both',easing:'ease-out'});}
+    const h=node(17.5,17.5,{},n);h.className='rgutz-heart';
+    play(n,[{transform:'translate(-50%,-50%) scale(.25)',opacity:0},{transform:'translate(-50%,-65%) scale(1.08)',opacity:1,offset:.55},{transform:'translate(-50%,-90%) scale(.85)',opacity:0}],830);
+  }
+  function bird(x,y){
+    const dx=(x>innerWidth/2?-1:1)*Math.min(170,innerWidth*.38);
+    const n=node(x,y,{fontSize:'27px',lineHeight:'1',filter:'sepia(.8)',textShadow:'0 2px 7px #d4af77'});n.textContent='🕊';
+    play(n,[{transform:'translate(-50%,-50%) scale(.45)',opacity:0},{transform:'translate('+dx*.25+'px,-10px) rotate(-8deg)',opacity:1,offset:.25},{transform:'translate('+dx+'px,-58px) scale(.7) rotate(-12deg)',opacity:0}],850);
+  }
+  const effects=[bird,star,flower,burst];
+  function effect(x,y){effects[turn++%effects.length](Math.max(26,Math.min(innerWidth-26,x)),Math.max(42,Math.min(innerHeight-26,y)))}
+  function pulse(n){if(n)n.animate([{transform:'scale(1)'},{transform:'scale(1.06)',offset:.46},{transform:'scale(1)'}],{duration:300,easing:'ease-out'})}
+  const count=()=>Number(document.getElementById('count')?.textContent||0);
+  const current=()=>document.querySelector('main>section:not([hidden])');
+  document.addEventListener('click',e=>{
+    if(!active()||!(e.target instanceof Element))return;
+    const b=e.target.closest('button,[data-page]');if(!b||b.disabled)return;
+    const r=b.getBoundingClientRect(),x=e.detail?e.clientX:r.left+r.width/2,y=e.detail?e.clientY:r.top+r.height/2;
+    const page=b.closest('[data-page]'),before=current(),quantity=count();
+    const isCart=b.id==='openCart';
+    requestAnimationFrame(()=>{
+      if(!active())return;
+      if(page&&current()&&current()!==before){
+        current().animate([{opacity:.8,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
+        effect(x,y);
+      }else if(count()>quantity){
+        effect(x,y);pulse(document.getElementById('openCart'));
+      }else if(isCart){pulse(b)}
+    });
+  },true);
+})();
+</script>
+</body></html>
 
