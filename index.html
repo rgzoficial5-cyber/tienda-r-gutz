@@ -62,10 +62,35 @@ footer::before{content:"";display:block;height:1px;position:absolute;left:5%;rig
 }
 @media(prefers-reduced-motion:reduce){#inicio .hero.rgutz-atelier::before,.rgutz-detail-art::before{animation:none!important}}
 </style>
+<style id="rgutz-tutorial-style">
+.rgutz-tutorial{margin:clamp(24px,5vw,52px) 0;padding:clamp(18px,3vw,32px);background:#fffaf1;border:1px solid #d9cbb8;border-radius:10px;min-width:0}
+.rgutz-tutorial h2{margin:0 0 5px;font:clamp(26px,4vw,36px)/1.15 Georgia,serif;color:#191b18}
+.rgutz-tutorial-intro{margin:0 0 18px;color:#535a43}
+.rgutz-tutorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rgutz-tutorial-card{display:flex;align-items:center;gap:16px;min-width:0;width:100%;text-align:left;padding:14px;background:#191b18;color:#f1eade;border:1px solid #626d4d;border-radius:8px}
+.rgutz-tutorial-card:hover{background:#30382d;border-color:#bd9870}
+.rgutz-tutorial-cover{width:clamp(76px,12vw,112px);aspect-ratio:9/16;flex:none;position:relative;display:block;background:#191b18;border:1px solid #d4af77;border-radius:5px;overflow:hidden}
+.rgutz-tutorial-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.rgutz-tutorial-play{position:absolute;inset:0;display:grid;place-items:center;background:#191b1826;color:white;font-size:26px;text-shadow:0 1px 6px #191b18}
+.rgutz-tutorial-play span{display:grid;place-items:center;background:#191b18d9;border:1px solid #d4af77;border-radius:50%;width:42px;height:42px;padding-left:3px}
+.rgutz-tutorial-copy{min-width:0;display:grid;gap:5px}
+.rgutz-tutorial-copy strong{font-size:clamp(17px,2vw,23px);line-height:1.2;color:#f1eade}
+.rgutz-tutorial-copy small{font-size:14px;color:#d4af77}
+.rgutz-tutorial-copy span{font-size:14px;line-height:1.4;color:#e6dfd1}
+#rgutzTutorialDialog{width:min(94%,450px);max-height:94dvh;padding:14px;background:#191b18;color:#f1eade;border:1px solid #d4af77;border-radius:10px;overscroll-behavior:contain}
+#rgutzTutorialDialog::backdrop{background:#191b18d9}
+.rgutz-tutorial-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.rgutz-tutorial-dialog-head h2{font:22px/1.2 Georgia,serif;margin:0}
+#rgutzTutorialClose{padding:7px 12px;background:#626d4d}
+#rgutzTutorialVideo{width:100%;max-height:76dvh;display:block;background:#191b18;object-fit:contain}
+.rgutz-tutorial-dialog-foot{margin:10px 0 0;color:#d4af77;font-size:14px}
+.rgutz-tutorial-dialog-foot a{color:inherit}
+@media(max-width:640px){.rgutz-tutorial-grid{grid-template-columns:minmax(0,1fr)}.rgutz-tutorial-card{padding:12px;gap:12px}.rgutz-tutorial-cover{width:76px}.rgutz-tutorial{padding:16px}}
+</style>
 </head><body>
 <header><strong class="brand">R-GUTZ <small style="display:block;font-size:11px">ALMA LIBRE</small></strong><button id="openCart">Carrito (<span id="count">0</span>)</button></header>
 <nav id="nav" aria-label="Navegación"></nav><main>
-<section id="inicio"><div class="hero rgutz-atelier"><div class="rgutz-hero-copy"><small>DISEÑO Y CONFECCIÓN · EL SALVADOR</small><h1>No naciste para encajar. Naciste para ser vos.</h1><p>Tu cuerpo. Tu estilo. Tu libertad.</p><button class="cta" data-page="tienda">Explorá la colección</button> <button data-page="lab">Creá tu diseño</button></div></div><div class="rgutz-section-head"><h2>Sin moldes. Sin etiquetas. Sin límites.</h2><span class="rgutz-detail-art rgutz-needle" aria-hidden="true"></span></div><p>Prendas con identidad propia, para cuerpos reales.</p></section>
+<section id="inicio"><div class="hero rgutz-atelier"><div class="rgutz-hero-copy"><small>DISEÑO Y CONFECCIÓN · EL SALVADOR</small><h1>No naciste para encajar. Naciste para ser vos.</h1><p>Tu cuerpo. Tu estilo. Tu libertad.</p><button class="cta" data-page="tienda">Explorá la colección</button> <button data-page="lab">Creá tu diseño</button></div></div><div class="rgutz-tutorial" role="region" aria-labelledby="rgutzTutorialHeading"><h2 id="rgutzTutorialHeading">¿Cómo funciona R-GUTZ?</h2><p class="rgutz-tutorial-intro">Aprendé a comprar y a crear tu propia prenda en segundos.</p><div class="rgutz-tutorial-grid"><button class="rgutz-tutorial-card" type="button" data-rg-video="como-comprar" data-rg-title="Cómo comprar"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/comprar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 29 s</small><strong>Cómo comprar</strong><span>Elegí, agregá al carrito y registrá tu pedido.</span></span></button><button class="rgutz-tutorial-card" type="button" data-rg-video="como-disenar" data-rg-title="Cómo crear tu prenda"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/disenar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 27 s</small><strong>Cómo crear tu prenda</strong><span>Personalizá tu diseño en R-GUTZ LAB.</span></span></button></div></div><div class="rgutz-section-head"><h2>Sin moldes. Sin etiquetas. Sin límites.</h2><span class="rgutz-detail-art rgutz-needle" aria-hidden="true"></span></div><p>Prendas con identidad propia, para cuerpos reales.</p></section>
 <section id="tienda" hidden><div class="rgutz-section-head"><h2>Encontrá tu estilo</h2><span class="rgutz-detail-art rgutz-roll" aria-hidden="true"></span></div><div class="filters"><input id="search" placeholder="Buscar prendas" aria-label="Buscar prendas"><select id="category" aria-label="Categoría"><option value="">Todas las categorías</option></select></div><p id="load" role="status">Cargando catálogo…</p><div id="products" class="grid"></div></section>
 <section id="promos" hidden><div class="rgutz-section-head"><h2>Promociones</h2><span class="rgutz-detail-art rgutz-swatches" aria-hidden="true"></span></div><p>Ropa interior: 3 prendas por $25. El importe definitivo se confirma al registrar el pedido.</p><button data-page="tienda">Ver prendas</button></section>
 <section id="regalos" hidden><div class="rgutz-section-head"><h2>Regalos y recompensas</h2><span class="rgutz-detail-art rgutz-swatches" aria-hidden="true"></span></div><p>Próximamente. Las recompensas aún no están habilitadas.</p></section>
@@ -295,6 +320,15 @@ load();void cargarApertura();setInterval(()=>{if($('cart').open&&!busy&&!validan
       }else if(isCart){pulse(b)}
     });
   },true);
+})();
+</script>
+<dialog id="rgutzTutorialDialog" aria-labelledby="rgutzTutorialTitle"><div class="rgutz-tutorial-dialog-head"><h2 id="rgutzTutorialTitle">Video guía</h2><button id="rgutzTutorialClose" type="button" aria-label="Cerrar video">Cerrar ×</button></div><video id="rgutzTutorialVideo" controls playsinline preload="none" aria-label="Video tutorial con instrucciones escritas"></video><p class="rgutz-tutorial-dialog-foot"><a id="rgutzTutorialLink" href="media/tutorial/como-comprar.mp4" target="_blank" rel="noopener">Abrir video por separado</a></p></dialog>
+<script id="rgutz-tutorial-script">
+(()=>{'use strict';const popup=document.getElementById('rgutzTutorialDialog'),video=document.getElementById('rgutzTutorialVideo'),title=document.getElementById('rgutzTutorialTitle'),link=document.getElementById('rgutzTutorialLink'),close=document.getElementById('rgutzTutorialClose');let trigger=null;
+const clips={'como-comprar':'media/tutorial/como-comprar.mp4','como-disenar':'media/tutorial/como-disenar.mp4'};
+document.querySelectorAll('[data-rg-video]').forEach(card=>card.addEventListener('click',()=>{const src=clips[card.dataset.rgVideo];if(!src)return;trigger=card;title.textContent=card.dataset.rgTitle;link.href=src;video.src=src;popup.showModal();video.play().catch(()=>{});}));
+close.addEventListener('click',()=>popup.close());popup.addEventListener('click',event=>{if(event.target===popup){const r=popup.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)popup.close();}});
+popup.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();if(trigger)trigger.focus();trigger=null;});
 })();
 </script>
 </body></html>
