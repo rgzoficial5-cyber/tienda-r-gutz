@@ -1,0 +1,9 @@
+# R-GUTZ | Videos de nuestro taller
+# Agregá una línea por cada video, sin # al inicio.
+# Formato: categoria | Título del video | enlace
+# Categorías: diseno, corte, confeccion, sublimacion
+# Se admiten enlaces de YouTube, Google Drive compartidos para ver, y archivos MP4 o WebM.
+# Ejemplo (reemplazar por tus enlaces reales):
+# corte | Corte de una nueva prenda | https://youtu.be/ID_DEL_VIDEO
+# Para archivos subidos al repositorio: confeccion | Cosiendo una prenda | /media/procesos/mi-video.mp4
+# El orden de las líneas define el orden de los videos. Para ocultar uno, agregá # al principio.
