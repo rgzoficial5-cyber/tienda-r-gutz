@@ -125,6 +125,24 @@ footer::before{content:"";display:block;height:1px;position:absolute;left:5%;rig
 .rgutz-tutorial-dialog-foot a{color:inherit}
 @media(max-width:640px){.rgutz-tutorial-grid{grid-template-columns:minmax(0,1fr)}.rgutz-tutorial-card{padding:12px;gap:12px}.rgutz-tutorial-cover{width:76px}.rgutz-tutorial{padding:16px}}
 </style>
+<style id="rgutz-product-photo-style">
+#products button.photo{width:100%;border:0;border-radius:3px;padding:0;color:#191b18;position:relative;cursor:zoom-in;overflow:hidden}
+#products button.photo:not(:disabled)::after{content:"＋ Ampliar foto";position:absolute;right:8px;bottom:8px;padding:5px 9px;background:rgba(25,27,24,.86);color:#fffaf1;border-radius:4px;font-size:12px;line-height:1.4;pointer-events:none}
+#products button.photo:disabled{cursor:default;opacity:1}
+#rgutzPhotoViewer{width:min(96vw,1250px);max-width:none;max-height:none;height:min(94vh,1000px);height:min(94dvh,1000px);padding:0;background:#191b18;color:#fffaf1;border-radius:10px;overflow:hidden}
+#rgutzPhotoViewer[open]{display:flex;flex-direction:column}
+#rgutzPhotoViewer::backdrop{background:rgba(10,12,10,.87)}
+#rgutzPhotoViewer .rgutz-photo-top{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #554c3e}
+#rgutzPhotoViewer h2{font:600 17px/1.3 system-ui;margin:0;overflow-wrap:anywhere}
+#rgutzPhotoViewer button{background:#3e4535;color:#fffaf1;border:1px solid #74694e;padding:7px 11px;min-height:39px;white-space:nowrap}
+#rgutzPhotoViewer button:disabled{opacity:.45;cursor:default}
+#rgutzPhotoViewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#111411;display:block;touch-action:pan-x pan-y}
+#rgutzPhotoViewerImage{display:block;margin:auto;max-width:none;max-height:none;object-fit:contain;cursor:zoom-in}
+#rgutzPhotoViewer .rgutz-photo-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #554c3e}
+#rgutzPhotoStatus{color:#e6cda5;text-align:center;font-size:12px;margin:0;padding:4px 10px;min-height:23px}
+body:has(#rgutzPhotoViewer[open]){overflow:hidden}
+@media(max-width:600px){#rgutzPhotoViewer{width:98vw;height:96vh;height:96dvh;border-radius:6px}#rgutzPhotoViewer .rgutz-photo-top{padding:8px}#rgutzPhotoViewer button{padding:6px 9px}}
+</style>
 </head><body>
 <header><strong class="brand">R-GUTZ <small style="display:block;font-size:11px">ALMA LIBRE</small><span class="brand-description">Tienda de lencería y ropa interior</span></strong><button id="openCart">Carrito (<span id="count">0</span>)</button></header>
 <nav id="nav" aria-label="Navegación"></nav><main><div class="route-nav" id="routeNav" role="group" aria-label="Historial de navegación" hidden><button type="button" id="navBack" aria-label="Ir al paso anterior">← Atrás</button><span id="navLocation" aria-live="polite"></span><button type="button" id="navForward" aria-label="Ir al paso siguiente">Adelante →</button></div><noscript><p>Activá JavaScript para explorar la colección y personalizar prendas. También podés <a href="https://wa.me/50368583083">consultarnos por WhatsApp</a>.</p></noscript>
@@ -145,6 +163,7 @@ footer::before{content:"";display:block;height:1px;position:absolute;left:5%;rig
 <section id="envios" hidden><div class="rgutz-section-head"><h2>Envíos y entregas</h2><span class="rgutz-detail-art rgutz-swatches" aria-hidden="true"></span></div><p>Entrega gratuita en Metrocentro San Salvador. Otros destinos: costo y plazo por confirmar. Coordinamos el pago directamente, sin pasarelas.</p></section>
 <section id="contacto" hidden><div class="rgutz-section-head"><h2>Hablemos</h2><span class="rgutz-detail-art rgutz-needle" aria-hidden="true"></span></div><a class="button" href="https://wa.me/50368583083">WhatsApp R-GUTZ</a><h3>Consultas y cambios</h3><p>Consultá condiciones de cambios, entregas y confección antes de confirmar tu pedido.</p><h3>Datos del pedido</h3><p>El nombre, teléfono y dirección se registran para gestionar tu solicitud y coordinar la entrega.</p></section>
 </main><footer>R-GUTZ — La libertad de ser vos. <a href="https://wa.me/50368583083">Contacto</a></footer>
+<dialog id="rgutzPhotoViewer" aria-labelledby="rgutzPhotoTitle"><div class="rgutz-photo-top"><h2 id="rgutzPhotoTitle">Foto de la prenda</h2><button type="button" id="rgutzPhotoClose" aria-label="Cerrar foto" autofocus>Cerrar ×</button></div><div id="rgutzPhotoViewport"><img id="rgutzPhotoViewerImage" alt="" hidden></div><p id="rgutzPhotoStatus" role="status" aria-live="polite"></p><div class="rgutz-photo-tools"><button type="button" id="rgutzPhotoMinus" aria-label="Reducir ampliación">−</button><button type="button" id="rgutzPhotoFit">Ajustar</button><button type="button" id="rgutzPhotoActual">1:1</button><button type="button" id="rgutzPhotoPlus" aria-label="Ampliar foto">＋</button></div></dialog>
 <dialog id="cart"><button id="closeCart" type="button">← Seguir agregando prendas</button><h2>Tu pedido</h2><p id="openingNotice" role="status" hidden>Consultando disponibilidad de la tienda…</p><div id="openingHelp" hidden><button id="retryOpening" type="button">Reintentar conexión</button> <a class="button" href="https://wa.me/50368583083">Consultar por WhatsApp</a></div><div id="lines"></div><p id="total"></p><div id="pendingOrder" hidden><strong>Registro pendiente de verificar</strong><p id="pendingText"></p><button type="button" id="resumeOrder">Recuperar pedido pendiente</button> <button type="button" id="discardPending">Empezar otro pedido</button><p class="note">Si ya lo registraste, reintentá el mismo código, no creés otro pedido.</p></div><div id="lastOrder" hidden><strong>Último pedido registrado en esta pestaña</strong><p id="lastOrderText"></p><a id="lastOrderWA" class="button" style="background:#128045">Abrir WhatsApp sin registrar otra vez</a><p id="lastVoucherNote" class="note" hidden>Si ya realizaste la transferencia o depósito, adjuntá la foto del comprobante en ese chat con el código de pedido. No hace falta registrar otra vez.</p></div><form id="checkout" hidden><fieldset id="checkoutFields"><label>Nombre<input name="cliente" autocomplete="name" required maxlength="120"></label><label>WhatsApp<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="Ej. 7000 0000"></label><label>Dirección o punto de entrega<textarea name="direccion" autocomplete="street-address" required maxlength="500"></textarea></label><label>Forma de pago<select name="metodoPago"><option>Transferencia bancaria</option><option>Depósito bancario</option><option>Contra entrega</option><option>Coordinar con R-GUTZ</option></select></label><div id="voucherInfo" class="checkout-memory" hidden><strong>Comprobante de transferencia o depósito</strong><p>Primero registrá tu pedido y coordiná el importe y los datos bancarios con R-GUTZ. Una vez realizado el pago, adjuntá la foto o captura del comprobante en el mismo chat de WhatsApp, junto con tu código de pedido.</p><p class="note">El pago queda sujeto a verificación. No compartás claves, códigos de seguridad ni datos de tarjeta.</p></div><label id="rewardLabel" hidden>Código de recompensa (opcional)<input name="codigoPremio" id="codigoPremio" disabled maxlength="120" autocomplete="off" placeholder="Ingresá tu código"></label><p id="rewardNote" hidden>El servidor verifica tu recompensa y confirma el total final. No se acumula con promociones.</p><p>Usamos tus datos para gestionar el pedido y coordinar la entrega. No solicitamos claves bancarias ni datos de tarjeta.</p><div class="checkout-memory"><label><input id="rememberCustomer" type="checkbox" style="width:auto"> Recordar mis datos en este dispositivo durante 30 días (opcional).</label><p class="note">No marques esta opción si usás un dispositivo compartido. Podés borrar los datos en cualquier momento.</p><button type="button" id="forgetCustomer" hidden>Borrar datos recordados</button></div><label><input id="acceptOrder" type="checkbox" required style="width:auto"> Acepto enviar mis datos para gestionar esta solicitud.</label><p class="note">Si se interrumpe el registro, esta pestaña conservará temporalmente la solicitud para poder reintentar sin duplicarla.</p></fieldset><div id="pedidoTurnstile"></div><p id="securityStatus" class="note" role="status">Preparando la verificación de seguridad…</p><button id="retrySecurity" type="button" hidden>Reintentar verificación</button> <a id="securityHelp" class="button" href="https://wa.me/50368583083" hidden>Necesito ayuda</a><button id="send" disabled style="background:#128045;width:100%">Registrar y enviar pedido por WhatsApp</button><p class="note">Cada compra nueva tiene su propio código, aunque ya hayas comprado antes. Tras registrar el pedido se abrirá WhatsApp con un aviso breve; presioná Enviar allí. El detalle completo queda en el sistema de pedidos.</p></form><p id="result" role="status"></p><a id="wa" class="button" hidden style="background:#128045">Reabrir WhatsApp (sin registrar de nuevo)</a></dialog>
 <script>
 const API='https://script.google.com/macros/s/AKfycbyN_J6II0sMe8lmcaQOUTfb0ES3k2IahWf6an9iZVsawnKJo8navbMxv5RjXa4qdSO3/exec', $=id=>document.getElementById(id), sizes=['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];let products=[],items=[],custom=null,busy=false,attempt=null;
@@ -269,7 +288,7 @@ function render(){
  $('categoryTitle').textContent=selected?categoryLabel(selected):'Resultados de búsqueda';
  const matches=products.filter(p=>(!selected||p.categoria===selected)&&catalogSearch([p.nombre,p.categoria,categoryLabel(p.categoria)].join(' ')).includes(query));
  $('categoryEmpty').hidden=matches.length>0||!products.length;
- for(const p of matches){const a=el('article',null,root);a.className='product';const photo=el('div',null,a);photo.className='photo';const img=el('img',null,photo);img.alt=p.nombre;img.loading='lazy';img.onerror=()=>{img.remove();photo.textContent='R-GUTZ'};if(/^https:\/\//i.test(p.imagen||''))img.src=p.imagen;else img.onerror();el('small',p.categoria,a);el('h3',p.nombre,a);el('p',p.descripcion,a);el('p',money(p.precio),a).className='price';const color=el('select',null,el('label','Color',a));const talla=el('select',null,el('label','Talla',a));const variants=Array.isArray(p.variantes)?p.variantes:[];const colors=Array.isArray(p.colores)&&p.colores.length?p.colores:[...new Set(variants.map(v=>v.color||'Por confirmar'))];colors.forEach(c=>option(color,c));sizes.forEach(s=>option(talla,s));talla.value='M';const status=el('p',null,a);status.className='note';const add=el('button','Agregar al carrito',a);function variant(){return variants.find(v=>v.talla===talla.value&&(v.color||'Por confirmar')===color.value)}function update(){const v=variant();const disponible=limiteVariante(v)>0;status.textContent=disponible?'Disponible':'No disponible';add.disabled=!disponible}color.onchange=talla.onchange=update;update();add.onclick=()=>{if(busy)return;const v=variant();const limite=limiteVariante(v);if(!limite)return;custom=null;const i=items.find(i=>i.id===p.id&&i.talla===talla.value&&i.color===color.value);if(i){if(i.cantidad>=limite)return;i.cantidad++}else items.push({id:p.id,nombre:p.nombre,precio:p.precio,talla:talla.value,color:color.value,cantidad:1,limite});refresh();let notice=$('cartNotice');if(!notice){notice=el('p',null,$('products').parentElement);notice.id='cartNotice';notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:20px;right:20px;max-width:calc(100% - 40px);background:#191b18;color:#fff;padding:14px 20px;z-index:10;border-radius:8px';}notice.textContent=p.nombre+' agregado al carrito';clearTimeout(window.cartNoticeTimer);window.cartNoticeTimer=setTimeout(()=>notice.remove(),2500)}}}
+ for(const p of matches){const a=el('article',null,root);a.className='product';const photo=el('button',null,a);photo.type='button';photo.className='photo';photo.setAttribute('aria-label','Ampliar foto de '+p.nombre);photo.onclick=()=>window.rgutzOpenProductPhoto(p,photo);const img=el('img',null,photo);img.alt=p.nombre;img.loading='lazy';img.onerror=()=>{img.remove();photo.textContent='R-GUTZ';photo.disabled=true};if(/^https:\/\//i.test(p.imagen||''))img.src=p.imagen;else img.onerror();el('small',p.categoria,a);el('h3',p.nombre,a);el('p',p.descripcion,a);el('p',money(p.precio),a).className='price';const color=el('select',null,el('label','Color',a));const talla=el('select',null,el('label','Talla',a));const variants=Array.isArray(p.variantes)?p.variantes:[];const colors=Array.isArray(p.colores)&&p.colores.length?p.colores:[...new Set(variants.map(v=>v.color||'Por confirmar'))];colors.forEach(c=>option(color,c));sizes.forEach(s=>option(talla,s));talla.value='M';const status=el('p',null,a);status.className='note';const add=el('button','Agregar al carrito',a);function variant(){return variants.find(v=>v.talla===talla.value&&(v.color||'Por confirmar')===color.value)}function update(){const v=variant();const disponible=limiteVariante(v)>0;status.textContent=disponible?'Disponible':'No disponible';add.disabled=!disponible}color.onchange=talla.onchange=update;update();add.onclick=()=>{if(busy)return;const v=variant();const limite=limiteVariante(v);if(!limite)return;custom=null;const i=items.find(i=>i.id===p.id&&i.talla===talla.value&&i.color===color.value);if(i){if(i.cantidad>=limite)return;i.cantidad++}else items.push({id:p.id,nombre:p.nombre,precio:p.precio,talla:talla.value,color:color.value,cantidad:1,limite});refresh();let notice=$('cartNotice');if(!notice){notice=el('p',null,$('products').parentElement);notice.id='cartNotice';notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:20px;right:20px;max-width:calc(100% - 40px);background:#191b18;color:#fff;padding:14px 20px;z-index:10;border-radius:8px';}notice.textContent=p.nombre+' agregado al carrito';clearTimeout(window.cartNoticeTimer);window.cartNoticeTimer=setTimeout(()=>notice.remove(),2500)}}}
 $('search').oninput=()=>{const query=$('search').value;changeCatalog($('category').value,query,!!route.category||!!route.search||!query)};
 $('category').onchange=()=>changeCatalog($('category').value,$('search').value);
 $('backCategories').onclick=()=>{if(route.fromList&&route.index>0)history.back();else changeCatalog('','');};
@@ -544,6 +563,51 @@ popup.addEventListener('close',()=>{video.pause();video.removeAttribute('src');v
  retry.onclick=loadVideos;
  new MutationObserver(()=>{if(section.hidden)stopPlayers();else if(entries===null)void loadVideos()}).observe(section,{attributes:true,attributeFilter:['hidden']});
  if(!section.hidden)void loadVideos();
+})();
+</script>
+<script id="rgutz-product-photo-script">
+(function(){
+ const d=document.getElementById('rgutzPhotoViewer'), v=document.getElementById('rgutzPhotoViewport'), img=document.getElementById('rgutzPhotoViewerImage'), title=document.getElementById('rgutzPhotoTitle'), status=document.getElementById('rgutzPhotoStatus'), minus=document.getElementById('rgutzPhotoMinus'), plus=document.getElementById('rgutzPhotoPlus'), fit=document.getElementById('rgutzPhotoFit'), actual=document.getElementById('rgutzPhotoActual');
+ let original='', upgraded='', scale=1, ready=false, trigger=null;
+ function highResolution(src){
+  try{const u=new URL(src);if(u.protocol!=='https:')return src;
+   if(u.hostname==='drive.google.com' && u.pathname==='/thumbnail' && u.searchParams.has('id')){u.searchParams.set('sz','w4096');return u.href}
+   if(/^lh[0-9]+\.googleusercontent\.com$/.test(u.hostname) && /^\/d\/[\w-]+(?:=[^/]+)?$/.test(u.pathname)){u.pathname=u.pathname.replace(/=[^/]+$/,'')+'=s4096';return u.href}
+  }catch(e){}return src;
+ }
+ function refresh(resetScroll=false){
+  if(!ready||!img.naturalWidth||!img.naturalHeight)return;
+  const w=img.naturalWidth,h=img.naturalHeight,base=Math.min(v.clientWidth/w,v.clientHeight/h,1);
+  if(!base)return;
+  const limit=Math.max(4,1/base);
+  scale=Math.max(1,Math.min(limit,scale));
+  img.style.width=Math.max(1,Math.round(w*base*scale))+'px';img.style.height=Math.max(1,Math.round(h*base*scale))+'px';
+  img.style.marginTop=Math.max(0,(v.clientHeight-h*base*scale)/2)+'px';
+  img.style.cursor=scale>1?'zoom-out':'zoom-in';
+  minus.disabled=scale<=1;plus.disabled=scale>=limit-0.001;
+  status.textContent=w+' × '+h+' px · '+Math.round(base*scale*100)+' %';
+  if(resetScroll){v.scrollLeft=0;v.scrollTop=0}
+ }
+ function setZoom(newScale){
+  if(!ready)return;
+  const cx=(v.scrollLeft+v.clientWidth/2)/Math.max(v.scrollWidth,1),cy=(v.scrollTop+v.clientHeight/2)/Math.max(v.scrollHeight,1);
+  scale=newScale;refresh();v.scrollLeft=cx*v.scrollWidth-v.clientWidth/2;v.scrollTop=cy*v.scrollHeight-v.clientHeight/2;
+ }
+ function controls(enabled){minus.disabled=!enabled;plus.disabled=!enabled;fit.disabled=!enabled;actual.disabled=!enabled}
+ img.onload=()=>{if(!d.open)return;ready=true;img.hidden=false;controls(true);refresh(true)};
+ img.onerror=()=>{if(!d.open)return;if(upgraded&&upgraded!==original){upgraded=original;img.src=original;return}ready=false;img.hidden=true;controls(false);status.textContent='No pudimos cargar la foto. Cerrá e intentá de nuevo.'};
+ window.rgutzOpenProductPhoto=function(p,button){
+  const src=String(p.imagen||'');if(!/^https:\/\//i.test(src)||d.open)return;
+  trigger=button;original=src;upgraded=highResolution(src);scale=1;ready=false;img.hidden=true;img.style.cssText='';img.alt=String(p.nombre||'Prenda R-GUTZ');title.textContent=img.alt;status.textContent='Cargando foto…';controls(false);
+  d.showModal();img.src=upgraded;
+ };
+ document.getElementById('rgutzPhotoClose').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+ d.addEventListener('close',()=>{ready=false;img.hidden=true;img.removeAttribute('src');if(trigger&&trigger.isConnected)trigger.focus({preventScroll:true});trigger=null});
+ minus.onclick=()=>setZoom(scale/1.5);plus.onclick=()=>setZoom(scale*1.5);fit.onclick=()=>{scale=1;refresh(true)};
+ actual.onclick=()=>{if(!ready)return;let base=Math.min(v.clientWidth/img.naturalWidth,v.clientHeight/img.naturalHeight,1);if(base)setZoom(1/base)};
+ img.ondblclick=()=>{if(ready)setZoom(scale>1?1:2)};
+ window.addEventListener('resize',()=>{if(d.open)refresh()});
 })();
 </script>
 </body></html>
