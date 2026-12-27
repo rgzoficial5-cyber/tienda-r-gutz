@@ -1,6 +1,6 @@
 {
   "instrucciones": [
-    "La promoción visible es independiente del carrito. No modifica descuentos, inventario ni ERP.",
+    "origen: erp. Las promociones se administran en CAMPAÑAS R-GUTZ, columnas I:P. Las entradas locales se conservan únicamente para recuperación manual. Esta configuración no modifica descuentos, inventario ni pedidos.",
     "periodo: destacada, dia o semana. dia exige desde=hasta; semana exige siete días consecutivos. Fechas YYYY-MM-DD, hora de El Salvador.",
     "modo catalogo: oferta interior3x25 (promoción existente). modo consulta: completar titulo y detalle; abre WhatsApp.",
     "Una promoción programada activa tiene prioridad sobre una sin fechas. Para ocultar una promoción, activa:false.",
@@ -33,5 +33,6 @@
       "desde": "",
       "hasta": ""
     }
-  ]
+  ],
+  "origen": "erp"
 }
