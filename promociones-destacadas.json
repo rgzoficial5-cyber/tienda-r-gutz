@@ -1,0 +1,37 @@
+{
+  "instrucciones": [
+    "La promoción visible es independiente del carrito. No modifica descuentos, inventario ni ERP.",
+    "periodo: destacada, dia o semana. dia exige desde=hasta; semana exige siete días consecutivos. Fechas YYYY-MM-DD, hora de El Salvador.",
+    "modo catalogo: oferta interior3x25 (promoción existente). modo consulta: completar titulo y detalle; abre WhatsApp.",
+    "Una promoción programada activa tiene prioridad sobre una sin fechas. Para ocultar una promoción, activa:false.",
+    "Duplicá una entrada y ajustá fechas y modo para programar la siguiente."
+  ],
+  "promociones": [
+    {
+      "activa": true,
+      "periodo": "destacada",
+      "modo": "catalogo",
+      "oferta": "interior3x25",
+      "desde": "",
+      "hasta": ""
+    },
+    {
+      "activa": false,
+      "periodo": "dia",
+      "modo": "consulta",
+      "titulo": "",
+      "detalle": "",
+      "desde": "",
+      "hasta": ""
+    },
+    {
+      "activa": false,
+      "periodo": "semana",
+      "modo": "consulta",
+      "titulo": "",
+      "detalle": "",
+      "desde": "",
+      "hasta": ""
+    }
+  ]
+}
