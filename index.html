@@ -652,13 +652,32 @@ popup.addEventListener('close',()=>{video.pause();video.removeAttribute('src');v
   else contact.removeAttribute('href');
   box.hidden=false;
  }
+ let loading=false,lastLoad=0;
  async function load(){
-  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),10000);
-  try{const r=await fetch('/promociones-destacadas.json',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error();const data=await r.json();config=Array.isArray(data.promociones)?data.promociones:null}
-  catch(e){config=null}
-  finally{clearTimeout(timeout);render()}
+  if(loading)return;loading=true;lastLoad=Date.now();
+  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),12000);
+  try{
+   const r=await fetch('/promociones-destacadas.json',{cache:'no-store',signal:c.signal});
+   if(!r.ok)throw Error('Configuración no disponible');
+   const data=await r.json();
+   if(data.origen==='erp'){
+    const u=new URL(API);u.searchParams.set('accion','promociones');
+    const reply=await fetch(u.href,{cache:'no-store',signal:c.signal});
+    if(!reply.ok)throw Error('Promociones no disponibles');
+    const payload=await reply.json();
+    if(payload.ok!==true||payload.version!==1||!Array.isArray(payload.promociones))throw Error('Respuesta inválida');
+    config=payload.promociones;
+   }else{
+    if(!Array.isArray(data.promociones))throw Error('Configuración inválida');
+    config=data.promociones;
+   }
+  }catch(e){config=null}
+  finally{clearTimeout(timeout);loading=false;render()}
  }
- void load();setInterval(render,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+ void load();setInterval(render,60000);
+ setInterval(()=>{if(!document.hidden)void load()},120000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(Date.now()-lastLoad>=120000)void load()}});
+
 })();
 </script>
 </body></html>
