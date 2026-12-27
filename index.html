@@ -82,6 +82,11 @@ footer::before{content:"";display:block;height:1px;position:absolute;left:5%;rig
 }
 @media(prefers-reduced-motion:reduce){#inicio .hero.rgutz-atelier::before,.rgutz-detail-art::before{animation:none!important}}
 </style>
+<style id="rgutz-featured-offer-style">
+.featured-offer{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,4vw,36px);padding:clamp(20px,3.8vw,34px);margin:0 0 20px;border-radius:7px;background:#883e34;color:#fffaf1;border:1px solid #b47c60;border-left:5px solid #d4af77;min-width:0}
+.featured-offer-copy{min-width:0;overflow-wrap:anywhere}.featured-offer-label{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#f2d9a9}.featured-offer h2{margin:0 0 8px;font:clamp(28px,5vw,44px)/1.12 Georgia,serif;color:#fffaf1}.featured-offer p:not(.featured-offer-label){margin:0;line-height:1.5}.featured-offer-dates{font-size:13px;color:#f5dfc2;margin-top:9px!important}.featured-offer-action{flex:none}.featured-offer-action button,.featured-offer-action a.button{display:inline-block;background:#fffaf1;color:#40271e;font-weight:650;border:1px solid #e5c7a0;white-space:normal;text-align:center}.featured-offer-action button:hover,.featured-offer-action a.button:hover{background:#f2d9a9}
+@media(max-width:600px){.featured-offer{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:14px}.featured-offer-action,.featured-offer-action button,.featured-offer-action a.button{width:100%}}
+</style>
 <style id="rgutz-process-style">
 .workshop-header{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#20251e;color:#f1eade;padding:clamp(24px,5vw,55px);border-radius:6px 56px 6px 6px;margin:0 0 20px}
 .workshop-header h2{font:clamp(32px,5vw,46px)/1.1 Georgia,serif;margin:0 0 12px}
@@ -146,7 +151,7 @@ body:has(#rgutzPhotoViewer[open]){overflow:hidden}
 </head><body>
 <header><strong class="brand">R-GUTZ <small style="display:block;font-size:11px">ALMA LIBRE</small><span class="brand-description">Tienda de lencería y ropa interior</span></strong><button id="openCart">Carrito (<span id="count">0</span>)</button></header>
 <nav id="nav" aria-label="Navegación"></nav><main><div class="route-nav" id="routeNav" role="group" aria-label="Historial de navegación" hidden><button type="button" id="navBack" aria-label="Ir al paso anterior">← Atrás</button><span id="navLocation" aria-live="polite"></span><button type="button" id="navForward" aria-label="Ir al paso siguiente">Adelante →</button></div><noscript><p>Activá JavaScript para explorar la colección y personalizar prendas. También podés <a href="https://wa.me/50368583083">consultarnos por WhatsApp</a>.</p></noscript>
-<section id="inicio"><div class="hero rgutz-atelier"><div class="rgutz-hero-copy"><small>DISEÑO Y CONFECCIÓN · EL SALVADOR</small><h1>No naciste para encajar. Naciste para ser vos.</h1><p>Tu cuerpo. Tu estilo. Tu libertad.</p><button class="cta" data-page="tienda">Explorá la colección</button> <button data-page="lab">Creá tu diseño</button></div></div><div class="rgutz-tutorial" role="region" aria-labelledby="rgutzTutorialHeading"><h2 id="rgutzTutorialHeading">¿Cómo funciona R-GUTZ?</h2><p class="rgutz-tutorial-intro">Aprendé a comprar y a crear tu propia prenda en segundos.</p><div class="rgutz-tutorial-grid"><button class="rgutz-tutorial-card" type="button" data-rg-video="como-comprar" data-rg-title="Cómo comprar"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/comprar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 29 s</small><strong>Cómo comprar</strong><span>Elegí, agregá al carrito y registrá tu pedido.</span></span></button><button class="rgutz-tutorial-card" type="button" data-rg-video="como-disenar" data-rg-title="Cómo crear tu prenda"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/disenar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 27 s</small><strong>Cómo crear tu prenda</strong><span>Personalizá tu diseño en R-GUTZ LAB.</span></span></button></div></div><div class="rgutz-section-head"><h2>Tu estilo. Tus reglas. Tu libertad.</h2><span class="rgutz-detail-art rgutz-needle" aria-hidden="true"></span></div><p>Prendas con identidad propia, para cuerpos reales.</p><p><button type="button" data-page="procesos">Conocé nuestro taller →</button></p></section>
+<section id="inicio"><aside id="featuredOffer" class="featured-offer" aria-labelledby="featuredOfferTitle" hidden><div class="featured-offer-copy"><p id="featuredOfferLabel" class="featured-offer-label"></p><h2 id="featuredOfferTitle"></h2><p id="featuredOfferDetails"></p><p id="featuredOfferDates" class="featured-offer-dates" hidden></p></div><div class="featured-offer-action"><button id="featuredOfferShop" type="button" data-page="tienda" hidden>Ver prendas →</button><a id="featuredOfferContact" class="button" target="_blank" rel="noopener noreferrer" hidden>Consultar promoción →</a></div></aside><div class="hero rgutz-atelier"><div class="rgutz-hero-copy"><small>DISEÑO Y CONFECCIÓN · EL SALVADOR</small><h1>No naciste para encajar. Naciste para ser vos.</h1><p>Tu cuerpo. Tu estilo. Tu libertad.</p><button class="cta" data-page="tienda">Explorá la colección</button> <button data-page="lab">Creá tu diseño</button></div></div><div class="rgutz-tutorial" role="region" aria-labelledby="rgutzTutorialHeading"><h2 id="rgutzTutorialHeading">¿Cómo funciona R-GUTZ?</h2><p class="rgutz-tutorial-intro">Aprendé a comprar y a crear tu propia prenda en segundos.</p><div class="rgutz-tutorial-grid"><button class="rgutz-tutorial-card" type="button" data-rg-video="como-comprar" data-rg-title="Cómo comprar"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/comprar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 29 s</small><strong>Cómo comprar</strong><span>Elegí, agregá al carrito y registrá tu pedido.</span></span></button><button class="rgutz-tutorial-card" type="button" data-rg-video="como-disenar" data-rg-title="Cómo crear tu prenda"><span class="rgutz-tutorial-cover" aria-hidden="true"><img src="media/tutorial/disenar.webp" alt="" width="360" height="640" loading="lazy"><span class="rgutz-tutorial-play"><span>▶</span></span></span><span class="rgutz-tutorial-copy"><small>VIDEO GUÍA · 27 s</small><strong>Cómo crear tu prenda</strong><span>Personalizá tu diseño en R-GUTZ LAB.</span></span></button></div></div><div class="rgutz-section-head"><h2>Tu estilo. Tus reglas. Tu libertad.</h2><span class="rgutz-detail-art rgutz-needle" aria-hidden="true"></span></div><p>Prendas con identidad propia, para cuerpos reales.</p><p><button type="button" data-page="procesos">Conocé nuestro taller →</button></p></section>
 <section id="tienda" hidden><div class="rgutz-section-head"><h2>Encontrá tu estilo</h2><span class="rgutz-detail-art rgutz-roll" aria-hidden="true"></span></div><div class="filters"><input id="search" placeholder="Buscar prendas" aria-label="Buscar prendas"><select id="category" aria-label="Categoría" hidden><option value="">Todas las categorías</option></select></div><p id="load" role="status">Cargando catálogo…</p><div id="categoryBrowser" hidden><h3 id="categoryHeading">Categorías</h3><div id="categoryList" class="category-list" aria-labelledby="categoryHeading"></div></div><div id="categoryResults" class="category-results" hidden><button type="button" id="backCategories">← Ver categorías</button><h3 id="categoryTitle"></h3><p id="categoryEmpty" class="note" role="status" hidden>No encontramos prendas con esa búsqueda.</p></div><div id="catalogHelp" hidden><button id="retryCatalog" type="button">Reintentar carga</button> <a class="button" href="https://wa.me/50368583083">Consultar por WhatsApp</a></div><div id="products" class="grid"></div></section>
 <section id="promos" hidden><div class="rgutz-section-head"><h2>Promociones</h2><span class="rgutz-detail-art rgutz-swatches" aria-hidden="true"></span></div><p>Ropa interior: 3 prendas participantes de $12 por solo $25. Podés combinar modelos, colores y tallas disponibles. El importe definitivo se confirma al registrar el pedido.</p><button data-page="tienda">Ver prendas</button></section>
 <section id="regalos" hidden><div class="rgutz-section-head"><h2>Regalos y recompensas</h2><span class="rgutz-detail-art rgutz-swatches" aria-hidden="true"></span></div><p id="rewardsStatus">Próximamente. Las recompensas aún no están habilitadas.</p></section>
@@ -608,6 +613,52 @@ popup.addEventListener('close',()=>{video.pause();video.removeAttribute('src');v
  actual.onclick=()=>{if(!ready)return;let base=Math.min(v.clientWidth/img.naturalWidth,v.clientHeight/img.naturalHeight,1);if(base)setZoom(1/base)};
  img.ondblclick=()=>{if(ready)setZoom(scale>1?1:2)};
  window.addEventListener('resize',()=>{if(d.open)refresh()});
+})();
+</script>
+<script id="rgutz-featured-offer-script">
+(()=>{
+ const box=document.getElementById('featuredOffer'),label=document.getElementById('featuredOfferLabel'),title=document.getElementById('featuredOfferTitle'),details=document.getElementById('featuredOfferDetails'),dates=document.getElementById('featuredOfferDates'),shop=document.getElementById('featuredOfferShop'),contact=document.getElementById('featuredOfferContact');
+ const labels={destacada:'Promoción destacada',dia:'Promoción del día',semana:'Promoción de la semana'};
+ const known={interior3x25:{title:'3 prendas por $25',details:'Combiná 3 prendas de ropa interior participantes de $12. El descuento se calcula en el carrito y se confirma al registrar el pedido.'}};
+ let config=null;
+ function validDate(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const parsed=new Date(value+'T00:00:00Z');return !isNaN(parsed)&&parsed.toISOString().slice(0,10)===value;
+ }
+ function today(now=new Date()){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/El_Salvador',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+ }
+ function clean(raw){
+  if(!raw||raw.activa!==true||!Object.prototype.hasOwnProperty.call(labels,raw.periodo))return null;
+  const desde=raw.desde||'',hasta=raw.hasta||'';
+  if((desde&&!validDate(desde))||(hasta&&!validDate(hasta))||(desde&&hasta&&desde>hasta))return null;
+  if(raw.periodo==='dia'&&(!desde||desde!==hasta))return null;
+  if(raw.periodo==='semana'&&(!desde||!hasta||Date.parse(hasta+'T00:00:00Z')-Date.parse(desde+'T00:00:00Z')!==6*86400000))return null;
+  if(raw.modo==='catalogo'&&Object.prototype.hasOwnProperty.call(known,raw.oferta))return {periodo:raw.periodo,desde,hasta,modo:'catalogo',...known[raw.oferta]};
+  if(raw.modo==='consulta'&&typeof raw.titulo==='string'&&raw.titulo.trim()&&typeof raw.detalle==='string'&&raw.detalle.trim())return {periodo:raw.periodo,desde,hasta,modo:'consulta',title:raw.titulo.trim().slice(0,120),details:raw.detalle.trim().slice(0,500)};
+  return null;
+ }
+ function choose(list,day){if(!Array.isArray(list))return null;return list.map(clean).filter(p=>p&&(!p.desde||p.desde<=day)&&(!p.hasta||day<=p.hasta)).sort((a,b)=>Number(!!(b.desde||b.hasta))-Number(!!(a.desde||a.hasta))||String(b.desde).localeCompare(String(a.desde)))[0]||null}
+ function formatDate(val){return new Intl.DateTimeFormat('es-SV',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(val+'T00:00:00Z'))}
+ function render(){
+  const active=choose(config,today());if(!active){box.hidden=true;return}
+  label.textContent=labels[active.periodo];title.textContent=active.title;
+  details.textContent=active.details+(active.modo==='consulta'?' Promoción por WhatsApp; no se descuenta automáticamente en el carrito.':'');
+  dates.hidden=!active.desde&&!active.hasta;
+  dates.textContent=active.desde&&active.hasta?(active.desde===active.hasta?'Válida el '+formatDate(active.desde):'Vigente del '+formatDate(active.desde)+' al '+formatDate(active.hasta)):active.desde?'Desde el '+formatDate(active.desde):active.hasta?'Hasta el '+formatDate(active.hasta):'';
+  shop.hidden=active.modo!=='catalogo';contact.hidden=active.modo!=='consulta';
+  if(active.modo==='consulta')contact.href='https://wa.me/50368583083?text='+encodeURIComponent('Hola R-GUTZ, me interesa la promoción: '+active.title);
+  else contact.removeAttribute('href');
+  box.hidden=false;
+ }
+ async function load(){
+  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),10000);
+  try{const r=await fetch('/promociones-destacadas.json',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error();const data=await r.json();config=Array.isArray(data.promociones)?data.promociones:null}
+  catch(e){config=null}
+  finally{clearTimeout(timeout);render()}
+ }
+ void load();setInterval(render,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
 </script>
 </body></html>
