@@ -1,0 +1,17 @@
+/* R-GUTZ | Galería editorial independiente del catálogo */
+#rg-real-gallery{margin-top:44px;padding-top:28px;border-top:1px solid #bd9870}
+#rg-real-gallery h2{margin:0 0 5px;font-size:clamp(25px,4vw,38px);letter-spacing:.025em}
+#rg-real-gallery p{margin:0 0 18px;color:#626d4d}
+#rg-real-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
+#rg-real-grid button{position:relative;display:block;padding:0;background:#e5ddcf;border-radius:8px;overflow:hidden;aspect-ratio:3/4;width:100%;border:1px solid #d9cbb8}
+#rg-real-grid img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .2s}
+#rg-real-grid button:hover img{transform:scale(1.025)}
+#rg-real-grid button:focus-visible,#rg-real-dialog button:focus-visible{outline:3px solid #bd9870;outline-offset:3px}
+#rg-real-dialog{border:0;padding:12px;border-radius:10px;background:#191b18;color:#f1eade;width:min(94vw,1050px);max-height:94vh;max-width:94vw}
+#rg-real-dialog::backdrop{background:rgba(0,0,0,.84)}
+#rg-real-dialog img{display:block;max-width:100%;height:auto;max-height:75vh;margin:0 auto;object-fit:contain}
+#rg-real-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+#rg-real-controls button{padding:9px 12px}
+#rg-real-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:560px){#rg-real-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#rg-real-gallery{margin-top:30px;padding-top:20px}}
+@media(prefers-reduced-motion:reduce){#rg-real-grid img{transition:none}}
