@@ -1,0 +1,13 @@
+#rg27-welcome{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(ellipse at 50% 42%,#142039 0%,#080c16 62%,#05070c 100%);color:#fff;overflow:hidden;box-sizing:border-box;isolation:isolate}
+#rg27-welcome:not([open]){display:none}
+#rg27-welcome::backdrop{background:#05070c}
+#rg27-welcome .rg27-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rg27-welcome .rg27-content{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 14px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;pointer-events:none}
+#rg27-welcome .rg27-poster{display:block;width:auto;height:auto;max-width:min(84vw,520px);max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);object-fit:contain;border:1px solid #cfa95c;border-radius:12px;box-shadow:0 0 26px #d3a44c30,0 15px 60px #0009;animation:rg27-arrive .55s ease-out both}
+#rg27-welcome .rg27-enter,#rg27-welcome .rg27-close{pointer-events:auto;cursor:pointer;font:600 15px/1.2 system-ui,sans-serif}
+#rg27-welcome .rg27-enter{min-height:44px;padding:13px 28px;border:1px solid #eec879;border-radius:999px;background:linear-gradient(110deg,#f6d383,#b98330);color:#1a1206;box-shadow:0 5px 22px #0008;letter-spacing:.025em}
+#rg27-welcome .rg27-close{position:absolute;z-index:2;top:max(10px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:1px solid #ffffff50;border-radius:50%;padding:0;background:#101725e8;color:white;font-size:25px}
+#rg27-welcome button:focus-visible{outline:3px solid white;outline-offset:3px}
+@keyframes rg27-arrive{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#rg27-welcome .rg27-poster{animation:none}}
+@media(max-height:400px){#rg27-welcome .rg27-content{gap:8px;padding:8px 60px;flex-direction:row}#rg27-welcome .rg27-poster{max-height:calc(100dvh - 20px);max-width:60vw}}
