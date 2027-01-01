@@ -1,0 +1,16 @@
+#rg-language{display:inline-flex;align-items:center;gap:2px;margin-left:auto;border:1px solid #b7a17f;border-radius:999px;padding:3px;flex-shrink:0}
+#rg-language button{background:transparent;color:#f1eade;border-radius:999px;font-size:12px;font-weight:700;padding:6px 10px;line-height:1.2}
+#rg-language button[aria-pressed="true"]{color:#191b18;background:#e7d6b7}
+#rg-english-note{display:none;font-size:12px;line-height:1.5}
+html[data-rg-store-language="en"] #rg-english-note{display:block}
+html[data-rg-store-language="en"] #tienda #products{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:clamp(12px,2vw,26px)}
+html[data-rg-store-language="en"] #tienda #products .product{background:#fffaf1;border:1px solid #ddd4c4;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0;border-radius:4px;box-shadow:0 3px 12px #191b1809}
+html[data-rg-store-language="en"] #tienda #products .photo{width:100%;height:auto;aspect-ratio:5/4;min-height:0;padding:0;border-radius:2px;background:#e6e3de;overflow:hidden}
+html[data-rg-store-language="en"] #tienda #products .photo img{width:100%;height:100%;object-fit:contain}
+html[data-rg-store-language="en"] #tienda #products .product h3{font-family:inherit;font-size:clamp(16px,1.5vw,20px);line-height:1.28;font-weight:650;margin:7px 0 2px;overflow-wrap:anywhere}
+html[data-rg-store-language="en"] #tienda #products .product>small{letter-spacing:.11em;color:#626d4d;font-size:10px;font-weight:700;margin-top:10px}
+html[data-rg-store-language="en"] #tienda #products .product>p:not(.price):not(.note){font-size:13px;line-height:1.5;margin:4px 0;color:#585b4e}
+html[data-rg-store-language="en"] #tienda #products .product>.price{font-size:21px;margin:7px 0;font-weight:700}
+html[data-rg-store-language="en"] #tienda #products .product>button:last-child{width:100%;margin-top:auto;font-weight:650}
+html[data-rg-store-language="en"] #tienda .category-list button{border-radius:3px;border:1px solid #d9cbb8;padding:20px;min-height:65px}
+@media(max-width:600px){header{gap:7px;flex-wrap:wrap}#rg-language{margin-left:auto}#rg-language button{padding:5px 7px}header #openCart{padding:9px 11px}}
